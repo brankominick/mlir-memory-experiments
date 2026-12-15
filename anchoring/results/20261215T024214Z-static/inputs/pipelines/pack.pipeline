@@ -1,0 +1,1 @@
+builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths={TRANSFORM_LIB}},linalg-block-pack-matmul{block-factors=16,24,32},transform-interpreter{entry-point=lower_packs},transform-interpreter{entry-point=lower_unpacks},canonicalize,cse,{BUFFERIZE})

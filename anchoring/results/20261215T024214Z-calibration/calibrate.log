@@ -1,0 +1,115 @@
+== coreprobe: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench coreprobe
+{"chase_ns_32k":0.986139,"chase_ns_96k":0.986139,"ratio":1,"verdict":"performance"}
+== coreprobe: exit 0
+== gatetest: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench gatetest --thermal-gate 3.70 --gate-ramp-ms 150
+gatetest immediate spin 0: 4.04895 GHz
+gatetest immediate spin 1: 4.04966 GHz
+gatetest immediate spin 2: 4.03649 GHz
+gatetest post-sleep spin 0 (ramp 150 ms): 4.05089 GHz
+gatetest post-sleep spin 1 (ramp 150 ms): 4.05045 GHz
+gatetest post-sleep spin 2 (ramp 150 ms): 4.05089 GHz
+gatetest: immediate 4.04966 GHz, post-sleep 4.05089 GHz vs gate 3.7 -> PASS
+== gatetest: exit 0
+== stride: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench stride --out ../20261215T024214Z-calibration/stride --reps 3
+anchor-bench stride: wrote ../20261215T024214Z-calibration/stride/stride.csv (counters on)
+== stride: exit 0
+== aa-M64_N96_K128-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K128-primary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K128-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K128-primary
+== aa-M64_N96_K128-primary: exit 0
+== aa-M64_N96_K128-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K128-secondary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K128-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K128-secondary
+== aa-M64_N96_K128-secondary: exit 0
+== aa-M64_N96_K1024-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K1024-primary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K1024-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K1024-primary
+== aa-M64_N96_K1024-primary: exit 0
+== aa-M64_N96_K1024-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K1024-secondary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K1024-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K1024-secondary
+== aa-M64_N96_K1024-secondary: exit 0
+== aa-M64_N96_K8192-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K8192-primary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K8192-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K8192-primary
+== aa-M64_N96_K8192-primary: exit 0
+== aa-M64_N96_K8192-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K8192-secondary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K8192-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K8192-secondary
+== aa-M64_N96_K8192-secondary: exit 0
+== aa-M64_N96_K65536-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K65536-primary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K65536-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K65536-primary
+== aa-M64_N96_K65536-primary: exit 0
+== aa-M64_N96_K65536-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K65536-secondary.txt --out ../20261215T024214Z-calibration/aa-M64_N96_K65536-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-M64_N96_K65536-secondary
+== aa-M64_N96_K65536-secondary: exit 0
+== aa-ROWS64_COLS96-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS64_COLS96-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS64_COLS96-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 200
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS64_COLS96-primary
+== aa-ROWS64_COLS96-primary: exit 0
+== aa-ROWS64_COLS96-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS64_COLS96-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS64_COLS96-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 200
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS64_COLS96-secondary
+== aa-ROWS64_COLS96-secondary: exit 0
+== aa-ROWS512_COLS768-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS512_COLS768-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS512_COLS768-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS512_COLS768-primary
+== aa-ROWS512_COLS768-primary: exit 0
+== aa-ROWS512_COLS768-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS512_COLS768-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS512_COLS768-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS512_COLS768-secondary
+== aa-ROWS512_COLS768-secondary: exit 0
+== aa-ROWS2048_COLS3072-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS2048_COLS3072-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS2048_COLS3072-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS2048_COLS3072-primary
+== aa-ROWS2048_COLS3072-primary: exit 0
+== aa-ROWS2048_COLS3072-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS2048_COLS3072-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS2048_COLS3072-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS2048_COLS3072-secondary
+== aa-ROWS2048_COLS3072-secondary: exit 0
+== aa-ROWS4096_COLS6144-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS4096_COLS6144-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS4096_COLS6144-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS4096_COLS6144-primary
+== aa-ROWS4096_COLS6144-primary: exit 0
+== aa-ROWS4096_COLS6144-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS4096_COLS6144-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS4096_COLS6144-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS4096_COLS6144-secondary
+== aa-ROWS4096_COLS6144-secondary: exit 0
+== aa-ROWS48_COLS80-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS48_COLS80-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS48_COLS80-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 250
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS48_COLS80-primary
+== aa-ROWS48_COLS80-primary: exit 0
+== aa-ROWS48_COLS80-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS48_COLS80-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS48_COLS80-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 250
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS48_COLS80-secondary
+== aa-ROWS48_COLS80-secondary: exit 0
+== aa-ROWS384_COLS640-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS384_COLS640-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS384_COLS640-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS384_COLS640-primary
+== aa-ROWS384_COLS640-primary: exit 0
+== aa-ROWS384_COLS640-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS384_COLS640-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS384_COLS640-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS384_COLS640-secondary
+== aa-ROWS384_COLS640-secondary: exit 0
+== aa-ROWS1536_COLS2560-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS1536_COLS2560-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS1536_COLS2560-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS1536_COLS2560-primary
+== aa-ROWS1536_COLS2560-primary: exit 0
+== aa-ROWS1536_COLS2560-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS1536_COLS2560-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS1536_COLS2560-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS1536_COLS2560-secondary
+== aa-ROWS1536_COLS2560-secondary: exit 0
+== aa-ROWS3072_COLS5120-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS3072_COLS5120-primary.txt --out ../20261215T024214Z-calibration/aa-ROWS3072_COLS5120-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS3072_COLS5120-primary
+== aa-ROWS3072_COLS5120-primary: exit 0
+== aa-ROWS3072_COLS5120-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-ROWS3072_COLS5120-secondary.txt --out ../20261215T024214Z-calibration/aa-ROWS3072_COLS5120-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-ROWS3072_COLS5120-secondary
+== aa-ROWS3072_COLS5120-secondary: exit 0
+== counters-rotate1: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K1024-primary.txt --out ../20261215T024214Z-calibration/counters-rotate1 --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --kpc-rotate 1
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/counters-rotate1
+== counters-rotate1: exit 0
+== counters-user-only: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K1024-primary.txt --out ../20261215T024214Z-calibration/counters-user-only --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --kpc-user-only
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/counters-user-only
+== counters-user-only: exit 0
+== aa-align-offset-4096: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/aa-M64_N96_K1024-primary.txt --out ../20261215T024214Z-calibration/aa-align-offset-4096 --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --align-offset-bytes 4096
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-calibration/aa-align-offset-4096
+== aa-align-offset-4096: exit 0
+== fault-blocked: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K128-primary.txt --out ../20261215T024214Z-calibration/fault-blocked --rounds 30 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --fault blocked
+anchor-bench: 180 samples, 6 variants, counters on -> ../20261215T024214Z-calibration/fault-blocked
+== fault-blocked: exit 0
+== fault-corrupt-output: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K128-primary.txt --out ../20261215T024214Z-calibration/fault-corrupt-output --rounds 30 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --fault corrupt-output
+k1_matmul_transposed.pack.before-linalg-block-pack-matmul: MISMATCH at element 0: got -1, expected -2
+k1_matmul_transposed.pack.end: bit-exact
+k1_matmul_transposed.tile.before-transform-interpreter-tile_matmul: bit-exact
+k1_matmul_transposed.tile.after-transform-interpreter-tile_matmul: bit-exact
+matmul_plain.baseline.end: bit-exact
+k1_matmul_transposed.baseline.end: bit-exact
+anchor-bench: correctness FAILED for 1 variant(s); not timed
+== fault-corrupt-output: exit 3
+== fault-wrong-dylib: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K128-primary.txt --out ../20261215T024214Z-calibration/fault-wrong-dylib --rounds 30 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --fault wrong-dylib
+anchor-bench: k1_matmul_transposed.pack.before-linalg-block-pack-matmul: dylib sha256 mismatch (variants/M64_N96_K128/k1_matmul_transposed.pack.before-linalg-block-pack-matmul/primary/kernel.dylib): manifest 02b598752bc3b71d453a0d8e085f85ec0b7a60e6a17661a43fd001384e80290a, file b2b598752bc3b71d453a0d8e085f85ec0b7a60e6a17661a43fd001384e80290a
+== fault-wrong-dylib: exit 4
+== coreprobe-end: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench coreprobe
+{"chase_ns_32k":0.986138,"chase_ns_96k":0.986138,"ratio":1,"verdict":"performance"}
+== coreprobe-end: exit 0
+calibrate: done; exit codes in ../20261215T024214Z-calibration/runs.tsv (faults: blocked 0, corrupt-output 3, wrong-dylib 4 expected)

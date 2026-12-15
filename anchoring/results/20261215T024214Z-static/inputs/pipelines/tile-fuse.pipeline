@@ -1,0 +1,1 @@
+builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths={TRANSFORM_LIB}},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose},canonicalize,cse,{BUFFERIZE})

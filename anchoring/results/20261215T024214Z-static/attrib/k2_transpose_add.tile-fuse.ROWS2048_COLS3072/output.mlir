@@ -1,0 +1,30 @@
+#loc2 = loc("k2.A_3072x2048")
+#loc3 = loc("k2.B_2048x3072")
+#loc4 = loc("k2.C_2048x3072")
+#map = affine_map<(d0) -> (d0 * 32)>
+module {
+  func.func @transpose_elementwise(%arg0: memref<3072x2048xf32> loc("k2.A_3072x2048"), %arg1: memref<2048x3072xf32> loc("k2.B_2048x3072"), %arg2: memref<2048x3072xf32> loc("k2.C_2048x3072")) -> memref<2048x3072xf32> {
+    %alloc = memref.alloc() {alignment = 64 : i64} : memref<2048x3072xf32> loc(#loc5)
+    scf.forall (%arg3, %arg4) in (64, 96) {
+      %0 = affine.apply #map(%arg3) loc(#loc6)
+      %1 = affine.apply #map(%arg4) loc(#loc6)
+      %subview = memref.subview %arg0[%1, %0] [32, 32] [1, 1] : memref<3072x2048xf32> to memref<32x32xf32, strided<[2048, 1], offset: ?>> loc(#loc7)
+      %subview_0 = memref.subview %alloc[%0, %1] [32, 32] [1, 1] : memref<2048x3072xf32> to memref<32x32xf32, strided<[3072, 1], offset: ?>> loc(#loc7)
+      %alloc_1 = memref.alloc() {alignment = 64 : i64} : memref<32x32xf32> loc(#loc7)
+      linalg.transpose ins(%subview : memref<32x32xf32, strided<[2048, 1], offset: ?>>) outs(%alloc_1 : memref<32x32xf32>) permutation = [1, 0]  loc(#loc7)
+      %subview_2 = memref.subview %arg1[%0, %1] [32, 32] [1, 1] : memref<2048x3072xf32> to memref<32x32xf32, strided<[3072, 1], offset: ?>> loc(#loc6)
+      %subview_3 = memref.subview %arg2[%0, %1] [32, 32] [1, 1] : memref<2048x3072xf32> to memref<32x32xf32, strided<[3072, 1], offset: ?>> loc(#loc6)
+      linalg.elementwise kind=#linalg.elementwise_kind<add> ins(%alloc_1, %subview_2 : memref<32x32xf32>, memref<32x32xf32, strided<[3072, 1], offset: ?>>) outs(%subview_3 : memref<32x32xf32, strided<[3072, 1], offset: ?>>) loc(#loc6)
+      %subview_4 = memref.subview %arg2[%0, %1] [32, 32] [1, 1] : memref<2048x3072xf32> to memref<32x32xf32, strided<[3072, 1], offset: ?>> loc(#loc6)
+      memref.copy %subview_3, %subview_4 : memref<32x32xf32, strided<[3072, 1], offset: ?>> to memref<32x32xf32, strided<[3072, 1], offset: ?>> loc(#loc6)
+    } loc(#loc6)
+    return %arg2 : memref<2048x3072xf32> loc(#loc8)
+  } loc(#loc1)
+} loc(#loc)
+#loc = loc("inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir":0:0)
+#loc1 = loc("transpose_elementwise")
+#loc5 = loc("k2.empty")
+#loc6 = loc("k2.add")
+#loc7 = loc("k2.transpose")
+#loc8 = loc("inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir":14:3)
+

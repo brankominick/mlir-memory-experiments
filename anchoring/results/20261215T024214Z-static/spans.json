@@ -1,0 +1,1171 @@
+{
+  "schema": "anchoring.static/v1#spans",
+  "fields": [
+    "noncontig_volume",
+    "intermediate_bytes",
+    "num_buffer_alloc"
+  ],
+  "rows": [
+    {
+      "span": "k1_matmul_transposed-pack",
+      "size": "M64_N96_K128",
+      "scored": true,
+      "reference": [
+        1572864,
+        0,
+        0
+      ],
+      "measured": [
+        20480,
+        131072,
+        4
+      ],
+      "deltas": {
+        "noncontig_volume": -1552384,
+        "intermediate_bytes": 131072,
+        "num_buffer_alloc": 4
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": -1552384,
+        "intermediate_bytes": 131072,
+        "num_buffer_alloc": 4,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-pack",
+      "size": "M64_N96_K1024",
+      "scored": true,
+      "reference": [
+        12582912,
+        0,
+        0
+      ],
+      "measured": [
+        163840,
+        704512,
+        4
+      ],
+      "deltas": {
+        "noncontig_volume": -12419072,
+        "intermediate_bytes": 704512,
+        "num_buffer_alloc": 4
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": -12419072,
+        "intermediate_bytes": 704512,
+        "num_buffer_alloc": 4,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-pack",
+      "size": "M64_N96_K8192",
+      "scored": true,
+      "reference": [
+        100663296,
+        0,
+        0
+      ],
+      "measured": [
+        1310720,
+        5292032,
+        4
+      ],
+      "deltas": {
+        "noncontig_volume": -99352576,
+        "intermediate_bytes": 5292032,
+        "num_buffer_alloc": 4
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": -99352576,
+        "intermediate_bytes": 5292032,
+        "num_buffer_alloc": 4,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-pack",
+      "size": "M64_N96_K65536",
+      "scored": true,
+      "reference": [
+        805306368,
+        0,
+        0
+      ],
+      "measured": [
+        10485760,
+        41992192,
+        4
+      ],
+      "deltas": {
+        "noncontig_volume": -794820608,
+        "intermediate_bytes": 41992192,
+        "num_buffer_alloc": 4
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": -794820608,
+        "intermediate_bytes": 41992192,
+        "num_buffer_alloc": 4,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-tile",
+      "size": "M64_N96_K128",
+      "scored": true,
+      "reference": [
+        1572864,
+        0,
+        0
+      ],
+      "measured": [
+        1572864,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-tile",
+      "size": "M64_N96_K1024",
+      "scored": true,
+      "reference": [
+        12582912,
+        0,
+        0
+      ],
+      "measured": [
+        12582912,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-tile",
+      "size": "M64_N96_K8192",
+      "scored": true,
+      "reference": [
+        100663296,
+        0,
+        0
+      ],
+      "measured": [
+        100663296,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-tile",
+      "size": "M64_N96_K65536",
+      "scored": true,
+      "reference": [
+        805306368,
+        0,
+        0
+      ],
+      "measured": [
+        805306368,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-contrast",
+      "size": "M64_N96_K128",
+      "scored": true,
+      "reference": [
+        786432,
+        0,
+        0
+      ],
+      "measured": [
+        1572864,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 786432,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 786432,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-contrast",
+      "size": "M64_N96_K1024",
+      "scored": true,
+      "reference": [
+        6291456,
+        0,
+        0
+      ],
+      "measured": [
+        12582912,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 6291456,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 6291456,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-contrast",
+      "size": "M64_N96_K8192",
+      "scored": true,
+      "reference": [
+        50331648,
+        0,
+        0
+      ],
+      "measured": [
+        100663296,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 50331648,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 50331648,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k1_matmul_transposed-contrast",
+      "size": "M64_N96_K65536",
+      "scored": true,
+      "reference": [
+        402653184,
+        0,
+        0
+      ],
+      "measured": [
+        805306368,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 402653184,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 402653184,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fold",
+      "size": "ROWS64_COLS96",
+      "scored": true,
+      "reference": [
+        6144,
+        24576,
+        1
+      ],
+      "measured": [
+        6144,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -24576,
+        "num_buffer_alloc": -1
+      },
+      "vote": -2,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -24576,
+        "num_buffer_alloc": -1,
+        "vote": -2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fold",
+      "size": "ROWS512_COLS768",
+      "scored": true,
+      "reference": [
+        393216,
+        1572864,
+        1
+      ],
+      "measured": [
+        393216,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -1572864,
+        "num_buffer_alloc": -1
+      },
+      "vote": -2,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -1572864,
+        "num_buffer_alloc": -1,
+        "vote": -2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fold",
+      "size": "ROWS2048_COLS3072",
+      "scored": true,
+      "reference": [
+        6291456,
+        25165824,
+        1
+      ],
+      "measured": [
+        6291456,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -25165824,
+        "num_buffer_alloc": -1
+      },
+      "vote": -2,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -25165824,
+        "num_buffer_alloc": -1,
+        "vote": -2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fold",
+      "size": "ROWS4096_COLS6144",
+      "scored": true,
+      "reference": [
+        25165824,
+        100663296,
+        1
+      ],
+      "measured": [
+        25165824,
+        0,
+        0
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -100663296,
+        "num_buffer_alloc": -1
+      },
+      "vote": -2,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -100663296,
+        "num_buffer_alloc": -1,
+        "vote": -2
+      },
+      "match": true
+    },
+    {
+      "span": "k3_elemwise_chain-fuse",
+      "size": "ROWS48_COLS80",
+      "scored": true,
+      "reference": [
+        3840,
+        15360,
+        1
+      ],
+      "measured": [
+        3840,
+        0,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -15360,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -15360,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k3_elemwise_chain-fuse",
+      "size": "ROWS384_COLS640",
+      "scored": true,
+      "reference": [
+        245760,
+        983040,
+        1
+      ],
+      "measured": [
+        245760,
+        0,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -983040,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -983040,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k3_elemwise_chain-fuse",
+      "size": "ROWS1536_COLS2560",
+      "scored": true,
+      "reference": [
+        3932160,
+        15728640,
+        1
+      ],
+      "measured": [
+        3932160,
+        0,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -15728640,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -15728640,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k3_elemwise_chain-fuse",
+      "size": "ROWS3072_COLS5120",
+      "scored": true,
+      "reference": [
+        15728640,
+        62914560,
+        1
+      ],
+      "measured": [
+        15728640,
+        0,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -62914560,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": -62914560,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.tile",
+      "size": "ROWS64_COLS96",
+      "scored": true,
+      "reference": [
+        6144,
+        24576,
+        1
+      ],
+      "measured": [
+        6144,
+        24576,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.tile",
+      "size": "ROWS512_COLS768",
+      "scored": true,
+      "reference": [
+        393216,
+        1572864,
+        1
+      ],
+      "measured": [
+        393216,
+        1572864,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.tile",
+      "size": "ROWS2048_COLS3072",
+      "scored": true,
+      "reference": [
+        6291456,
+        25165824,
+        1
+      ],
+      "measured": [
+        6291456,
+        25165824,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.tile",
+      "size": "ROWS4096_COLS6144",
+      "scored": true,
+      "reference": [
+        25165824,
+        100663296,
+        1
+      ],
+      "measured": [
+        25165824,
+        100663296,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.fuse",
+      "size": "ROWS64_COLS96",
+      "scored": true,
+      "reference": [
+        6144,
+        24576,
+        1
+      ],
+      "measured": [
+        12288,
+        24576,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 6144,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 2,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 6144,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.fuse",
+      "size": "ROWS512_COLS768",
+      "scored": true,
+      "reference": [
+        393216,
+        1572864,
+        1
+      ],
+      "measured": [
+        786432,
+        1572864,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 393216,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 2,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 393216,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.fuse",
+      "size": "ROWS2048_COLS3072",
+      "scored": true,
+      "reference": [
+        6291456,
+        25165824,
+        1
+      ],
+      "measured": [
+        12582912,
+        25165824,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 6291456,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 2,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 6291456,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.fuse",
+      "size": "ROWS4096_COLS6144",
+      "scored": true,
+      "reference": [
+        25165824,
+        100663296,
+        1
+      ],
+      "measured": [
+        50331648,
+        100663296,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 25165824,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 2,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 25165824,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 2
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fuse-tile.tile",
+      "size": "ROWS64_COLS96",
+      "scored": false,
+      "reference": [
+        6144,
+        24576,
+        1
+      ],
+      "measured": [
+        6144,
+        24576,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fuse-tile.tile",
+      "size": "ROWS512_COLS768",
+      "scored": false,
+      "reference": [
+        393216,
+        1572864,
+        1
+      ],
+      "measured": [
+        393216,
+        1572864,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fuse-tile.tile",
+      "size": "ROWS2048_COLS3072",
+      "scored": false,
+      "reference": [
+        6291456,
+        25165824,
+        1
+      ],
+      "measured": [
+        6291456,
+        25165824,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-fuse-tile.tile",
+      "size": "ROWS4096_COLS6144",
+      "scored": false,
+      "reference": [
+        25165824,
+        100663296,
+        1
+      ],
+      "measured": [
+        25165824,
+        100663296,
+        1
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": 0,
+      "direction": "null",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": 0
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.cleanup",
+      "size": "ROWS64_COLS96",
+      "scored": false,
+      "reference": [
+        12288,
+        24576,
+        2
+      ],
+      "measured": [
+        6144,
+        24576,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": -6144,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": -6144,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.cleanup",
+      "size": "ROWS512_COLS768",
+      "scored": false,
+      "reference": [
+        786432,
+        1572864,
+        2
+      ],
+      "measured": [
+        393216,
+        1572864,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": -393216,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": -393216,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.cleanup",
+      "size": "ROWS2048_COLS3072",
+      "scored": false,
+      "reference": [
+        12582912,
+        25165824,
+        2
+      ],
+      "measured": [
+        6291456,
+        25165824,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": -6291456,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": -6291456,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-tile-fuse.cleanup",
+      "size": "ROWS4096_COLS6144",
+      "scored": false,
+      "reference": [
+        50331648,
+        100663296,
+        2
+      ],
+      "measured": [
+        25165824,
+        100663296,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": -25165824,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0
+      },
+      "vote": -1,
+      "direction": "faster",
+      "registered": {
+        "noncontig_volume": -25165824,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 0,
+        "vote": -1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-order",
+      "size": "ROWS64_COLS96",
+      "scored": true,
+      "reference": [
+        6144,
+        24576,
+        1
+      ],
+      "measured": [
+        6144,
+        24576,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-order",
+      "size": "ROWS512_COLS768",
+      "scored": true,
+      "reference": [
+        393216,
+        1572864,
+        1
+      ],
+      "measured": [
+        393216,
+        1572864,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-order",
+      "size": "ROWS2048_COLS3072",
+      "scored": true,
+      "reference": [
+        6291456,
+        25165824,
+        1
+      ],
+      "measured": [
+        6291456,
+        25165824,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 1
+      },
+      "match": true
+    },
+    {
+      "span": "k2_transpose_add-order",
+      "size": "ROWS4096_COLS6144",
+      "scored": true,
+      "reference": [
+        25165824,
+        100663296,
+        1
+      ],
+      "measured": [
+        25165824,
+        100663296,
+        2
+      ],
+      "deltas": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1
+      },
+      "vote": 1,
+      "direction": "slower",
+      "registered": {
+        "noncontig_volume": 0,
+        "intermediate_bytes": 0,
+        "num_buffer_alloc": 1,
+        "vote": 1
+      },
+      "match": true
+    }
+  ],
+  "mismatches": []
+}

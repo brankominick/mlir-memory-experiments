@@ -1,0 +1,16 @@
+{
+  "_comment": "Backend arms. Primary is registered; secondary is reported, not registered. Both use the pinned opt/llc and the same target (pin.py). Frozen at registration.",
+  "primary": {
+    "name": "order-preserving",
+    "opt_passes": "function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+    "llc_flags": ["-O2"],
+    "why": "Removes MLIR's raw address arithmetic so memory effects are not diluted by instruction overhead, while performing no vectorization, unrolling, interchange or loop-idiom (memset/memcpy) recognition: the executed loop order stays the one static contiguity analysis models."
+  },
+  "secondary": {
+    "name": "O3",
+    "opt_passes": "default<O3>",
+    "llc_flags": ["-O3"],
+    "remarks_filter": "loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm",
+    "why": "Realistic optimization. LoopInterchange is off by default at the pin (PassBuilderPipelines.cpp:211), so loops are not reordered; vectorization and unrolling may change access batching -- recorded via remarks."
+  }
+}

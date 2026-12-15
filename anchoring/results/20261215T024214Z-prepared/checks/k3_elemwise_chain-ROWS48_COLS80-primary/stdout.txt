@@ -1,0 +1,2 @@
+k3_elemwise_chain.fold-fuse.before-linalg-fuse-elementwise-ops: bit-exact
+k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops: bit-exact

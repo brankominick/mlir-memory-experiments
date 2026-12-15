@@ -1,0 +1,85 @@
+== gatetest: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench gatetest --thermal-gate 3.70 --gate-ramp-ms 150
+gatetest immediate spin 0: 4.05032 GHz
+gatetest immediate spin 1: 4.05025 GHz
+gatetest immediate spin 2: 4.05024 GHz
+gatetest post-sleep spin 0 (ramp 150 ms): 4.05068 GHz
+gatetest post-sleep spin 1 (ramp 150 ms): 4.04955 GHz
+gatetest post-sleep spin 2 (ramp 150 ms): 4.05641 GHz
+gatetest: immediate 4.05032 GHz, post-sleep 4.05641 GHz vs gate 3.7 -> PASS
+== gatetest: exit 0
+== k1_matmul_transposed-M64_N96_K128-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K128-primary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K128-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K128-primary
+== k1_matmul_transposed-M64_N96_K128-primary: exit 0
+== k1_matmul_transposed-M64_N96_K1024-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K1024-primary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K1024-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K1024-primary
+== k1_matmul_transposed-M64_N96_K1024-primary: exit 0
+== k1_matmul_transposed-M64_N96_K8192-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K8192-primary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K8192-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K8192-primary
+== k1_matmul_transposed-M64_N96_K8192-primary: exit 0
+== k1_matmul_transposed-M64_N96_K65536-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K65536-primary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K65536-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K65536-primary
+== k1_matmul_transposed-M64_N96_K65536-primary: exit 0
+== k2_transpose_add-ROWS64_COLS96-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS64_COLS96-primary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS64_COLS96-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 200
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS64_COLS96-primary
+== k2_transpose_add-ROWS64_COLS96-primary: exit 0
+== k2_transpose_add-ROWS512_COLS768-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS512_COLS768-primary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS512_COLS768-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS512_COLS768-primary
+== k2_transpose_add-ROWS512_COLS768-primary: exit 0
+== k2_transpose_add-ROWS2048_COLS3072-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS2048_COLS3072-primary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS2048_COLS3072-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS2048_COLS3072-primary
+== k2_transpose_add-ROWS2048_COLS3072-primary: exit 0
+== k2_transpose_add-ROWS4096_COLS6144-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS4096_COLS6144-primary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS4096_COLS6144-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS4096_COLS6144-primary
+== k2_transpose_add-ROWS4096_COLS6144-primary: exit 0
+== k3_elemwise_chain-ROWS48_COLS80-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS48_COLS80-primary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS48_COLS80-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 250
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS48_COLS80-primary
+== k3_elemwise_chain-ROWS48_COLS80-primary: exit 0
+== k3_elemwise_chain-ROWS384_COLS640-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS384_COLS640-primary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS384_COLS640-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS384_COLS640-primary
+== k3_elemwise_chain-ROWS384_COLS640-primary: exit 0
+== k3_elemwise_chain-ROWS1536_COLS2560-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS1536_COLS2560-primary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS1536_COLS2560-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS1536_COLS2560-primary
+== k3_elemwise_chain-ROWS1536_COLS2560-primary: exit 0
+== k3_elemwise_chain-ROWS3072_COLS5120-primary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS3072_COLS5120-primary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS3072_COLS5120-primary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS3072_COLS5120-primary
+== k3_elemwise_chain-ROWS3072_COLS5120-primary: exit 0
+== k1_matmul_transposed-M64_N96_K128-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K128-secondary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K128-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K128-secondary
+== k1_matmul_transposed-M64_N96_K128-secondary: exit 0
+== k1_matmul_transposed-M64_N96_K1024-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K1024-secondary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K1024-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K1024-secondary
+== k1_matmul_transposed-M64_N96_K1024-secondary: exit 0
+== k1_matmul_transposed-M64_N96_K8192-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K8192-secondary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K8192-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K8192-secondary
+== k1_matmul_transposed-M64_N96_K8192-secondary: exit 0
+== k1_matmul_transposed-M64_N96_K65536-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k1_matmul_transposed-M64_N96_K65536-secondary.txt --out ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K65536-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 756 samples, 6 variants, counters on -> ../20261215T024214Z-measured/k1_matmul_transposed-M64_N96_K65536-secondary
+== k1_matmul_transposed-M64_N96_K65536-secondary: exit 0
+== k2_transpose_add-ROWS64_COLS96-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS64_COLS96-secondary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS64_COLS96-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 200
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS64_COLS96-secondary
+== k2_transpose_add-ROWS64_COLS96-secondary: exit 0
+== k2_transpose_add-ROWS512_COLS768-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS512_COLS768-secondary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS512_COLS768-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS512_COLS768-secondary
+== k2_transpose_add-ROWS512_COLS768-secondary: exit 0
+== k2_transpose_add-ROWS2048_COLS3072-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS2048_COLS3072-secondary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS2048_COLS3072-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS2048_COLS3072-secondary
+== k2_transpose_add-ROWS2048_COLS3072-secondary: exit 0
+== k2_transpose_add-ROWS4096_COLS6144-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k2_transpose_add-ROWS4096_COLS6144-secondary.txt --out ../20261215T024214Z-measured/k2_transpose_add-ROWS4096_COLS6144-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 1134 samples, 9 variants, counters on -> ../20261215T024214Z-measured/k2_transpose_add-ROWS4096_COLS6144-secondary
+== k2_transpose_add-ROWS4096_COLS6144-secondary: exit 0
+== k3_elemwise_chain-ROWS48_COLS80-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS48_COLS80-secondary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS48_COLS80-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120 --reps-per-sample 250
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS48_COLS80-secondary
+== k3_elemwise_chain-ROWS48_COLS80-secondary: exit 0
+== k3_elemwise_chain-ROWS384_COLS640-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS384_COLS640-secondary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS384_COLS640-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS384_COLS640-secondary
+== k3_elemwise_chain-ROWS384_COLS640-secondary: exit 0
+== k3_elemwise_chain-ROWS1536_COLS2560-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS1536_COLS2560-secondary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS1536_COLS2560-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS1536_COLS2560-secondary
+== k3_elemwise_chain-ROWS1536_COLS2560-secondary: exit 0
+== k3_elemwise_chain-ROWS3072_COLS5120-secondary: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench run --manifest manifests/k3_elemwise_chain-ROWS3072_COLS5120-secondary.txt --out ../20261215T024214Z-measured/k3_elemwise_chain-ROWS3072_COLS5120-secondary --rounds 126 --warmup 8 --thermal-gate 3.70 --gate-ramp-ms 150 --flush-mb 32 --settle-ms 15 --gate-max-wait-s 120
+anchor-bench: 252 samples, 2 variants, counters on -> ../20261215T024214Z-measured/k3_elemwise_chain-ROWS3072_COLS5120-secondary
+== k3_elemwise_chain-ROWS3072_COLS5120-secondary: exit 0
+== coreprobe-end: /Users/brian/dev/mlir-memory-experiments/bench/build/anchor-bench coreprobe
+{"chase_ns_32k":0.986139,"chase_ns_96k":0.986099,"ratio":0.999959,"verdict":"performance"}
+== coreprobe-end: exit 0
+measure: done; exit codes in ../20261215T024214Z-measured/runs.tsv

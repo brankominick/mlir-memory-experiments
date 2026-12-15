@@ -1,0 +1,138 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose",
+  "size": "ROWS4096_COLS6144",
+  "endpoint": {
+    "kernel": "k2_transpose_add",
+    "pipeline": "anchoring/pipelines/tile-fuse.pipeline",
+    "boundary": "after:transform-interpreter:fuse_transpose"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse",
+    "transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir}",
+    "transform-interpreter{entry-point=tile_add}",
+    "transform-interpreter{entry-point=fuse_transpose}"
+  ],
+  "llvm_pipeline": "primary",
+  "llvm_pipeline_config": {
+    "name": "order-preserving",
+    "opt_passes": "function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+    "llc_flags": [
+      "-O2"
+    ],
+    "why": "Removes MLIR's raw address arithmetic so memory effects are not diluted by instruction overhead, while performing no vectorization, unrolling, interchange or loop-idiom (memset/memcpy) recognition: the executed loop order stays the one static contiguity analysis models."
+  },
+  "invocations": {
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose})",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-c.mlir",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/kernel.ll",
+        "-S",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/opt.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O2",
+        "-filetype=obj",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/opt.ll",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/kernel.o",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/prefix.mlir": "11f3c5d9881cd5606caffd2919622ce3aafd6dc45916fa5e1c111cd4767950c3",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-a.mlir": "8d9b18ca6861608bd582a9e0f8324ee1e9102ea0896e11be5511e9522f258589",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-b.mlir": "b402d9c449e10cb492273a476c05274259ab94f3d94874995513a7264b0febca",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/stage-c.mlir": "0643e02cb6265ec8694e18f63e4826eedb01884c431a479249c23422b177ae87",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/kernel.ll": "e19e147bc02cfe545f0b02f324967fcf6dc515db836ac1c352b63c46a0945751",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/opt.ll": "1615f15ccc51f6919c192a630e9ee7a7cdb31f81dfc7dc494b043fe21aa6f7f6",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/kernel.o": "669a1f1133ca712674d539fd3840484b313b170c8a5ed94d81db6134322f380f"
+  },
+  "dylib": "variants/ROWS4096_COLS6144/k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose/primary/kernel.dylib",
+  "dylib_sha256": "a79298299d9113590564481a673e35ff6235499259c175d7706505ef311e9115",
+  "signature": {
+    "function": "transpose_elementwise",
+    "symbol": "_mlir_ciface_transpose_elementwise",
+    "family": "transpose_add",
+    "args": [
+      "6144x4096",
+      "4096x6144",
+      "4096x6144"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

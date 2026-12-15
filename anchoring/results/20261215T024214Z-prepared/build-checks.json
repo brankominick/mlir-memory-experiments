@@ -1,0 +1,33 @@
+{
+  "schema": "anchoring.prepared/v1#checks",
+  "checks": {
+    "B1": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "B2": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "B3": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "B4": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "B5": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "B6": {
+      "verdict": "PASS",
+      "failures": []
+    },
+    "B7": {
+      "verdict": "PASS",
+      "failures": []
+    }
+  }
+}

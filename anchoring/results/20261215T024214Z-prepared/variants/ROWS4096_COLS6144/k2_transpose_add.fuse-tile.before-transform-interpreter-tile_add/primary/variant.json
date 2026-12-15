@@ -1,0 +1,137 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add",
+  "size": "ROWS4096_COLS6144",
+  "endpoint": {
+    "kernel": "k2_transpose_add",
+    "pipeline": "anchoring/pipelines/fuse-tile.pipeline",
+    "boundary": "before:transform-interpreter:tile_add"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse",
+    "transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir}",
+    "transform-interpreter{entry-point=fuse_transpose}"
+  ],
+  "llvm_pipeline": "primary",
+  "llvm_pipeline_config": {
+    "name": "order-preserving",
+    "opt_passes": "function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+    "llc_flags": [
+      "-O2"
+    ],
+    "why": "Removes MLIR's raw address arithmetic so memory effects are not diluted by instruction overhead, while performing no vectorization, unrolling, interchange or loop-idiom (memset/memcpy) recognition: the executed loop order stays the one static contiguity analysis models."
+  },
+  "invocations": {
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=fuse_transpose})",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-c.mlir",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/kernel.ll",
+        "-S",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/opt.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O2",
+        "-filetype=obj",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/opt.ll",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/kernel.o",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/prefix.mlir": "0f88e5aa6868d2ab6088579f2beca1582f61a5f8106281964875af1df9a5c30a",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-a.mlir": "ac64fbd0500937527f50ae140973b8582d3a52e599df110fc2299db7c267d5f3",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-b.mlir": "5613988a41eccbb1b808fed8c79fb90d83dd544f38136cf5bc6536760dc0504f",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/stage-c.mlir": "fc0e90cdefe376f41777b98d68fc1f64cf127ced72fe04de77c617d285aa2a03",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/kernel.ll": "349ab612aae999e08674496e49cd398a22608fb8caab058959327cffae066029",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/opt.ll": "1933432b644fd7168f8e1c9bf49cb164724f15c35245633539a7163fc6e70090",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/kernel.o": "1e991a6afb8b4c3d743a4a35b6a0b7920d277bfdc3659357b3d9bd75f5828af4"
+  },
+  "dylib": "variants/ROWS4096_COLS6144/k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add/primary/kernel.dylib",
+  "dylib_sha256": "1aeb4ba842cfe14518a223c8267ea613d9270b33061f006c39a116a958c75639",
+  "signature": {
+    "function": "transpose_elementwise",
+    "symbol": "_mlir_ciface_transpose_elementwise",
+    "family": "transpose_add",
+    "args": [
+      "6144x4096",
+      "4096x6144",
+      "4096x6144"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

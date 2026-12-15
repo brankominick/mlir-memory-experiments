@@ -1,0 +1,135 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "matmul_plain.baseline.end",
+  "size": "M64_N96_K65536",
+  "endpoint": {
+    "kernel": "matmul_plain",
+    "pipeline": "anchoring/pipelines/baseline.pipeline",
+    "boundary": "end"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse"
+  ],
+  "llvm_pipeline": "primary",
+  "llvm_pipeline_config": {
+    "name": "order-preserving",
+    "opt_passes": "function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+    "llc_flags": [
+      "-O2"
+    ],
+    "why": "Removes MLIR's raw address arithmetic so memory effects are not diluted by instruction overhead, while performing no vectorization, unrolling, interchange or loop-idiom (memset/memcpy) recognition: the executed loop order stays the one static contiguity analysis models."
+  },
+  "invocations": {
+    "variants/M64_N96_K65536/matmul_plain.baseline.end:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/matmul_plain.M64_N96_K65536.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse)",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-c.mlir",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/primary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/kernel.ll",
+        "-S",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/opt.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/primary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O2",
+        "-filetype=obj",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/opt.ll",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/primary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/kernel.o",
+        "-o",
+        "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/prefix.mlir": "298ccd602e845d0c89c94dfc422c0d4f75f9feb190f338684e019982ad021b36",
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-a.mlir": "0ce05a607e1b1ca387e0b312fec1fcfca7bd4e5111b5fef7c0b9aa7a910d311d",
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-b.mlir": "0ce05a607e1b1ca387e0b312fec1fcfca7bd4e5111b5fef7c0b9aa7a910d311d",
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/stage-c.mlir": "c92d7b18427b6ed768eb54816b3d50ce53b0a386f9cd4d54d17ee013c5ac456f",
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/kernel.ll": "7e855f8bf129500e98eef09860726205b7ec370dbe12a1b091b91af991d7bf2b",
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/opt.ll": "e03b6ada2d1cca2a08ae80782f0e80d327c2ccf932c776b3e5495e5361d89561",
+    "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/kernel.o": "7420e4c7370171c8065d95ec60f1354b992d8f7eea6fd91d8976ca889d69660a"
+  },
+  "dylib": "variants/M64_N96_K65536/matmul_plain.baseline.end/primary/kernel.dylib",
+  "dylib_sha256": "941df7ec8e2808e1c5ea496dcfa61840dfecfc00239019c46b6126a9eda1b156",
+  "signature": {
+    "function": "matmul_plain",
+    "symbol": "_mlir_ciface_matmul_plain",
+    "family": "matmul_plain",
+    "args": [
+      "64x65536",
+      "65536x96",
+      "64x96"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

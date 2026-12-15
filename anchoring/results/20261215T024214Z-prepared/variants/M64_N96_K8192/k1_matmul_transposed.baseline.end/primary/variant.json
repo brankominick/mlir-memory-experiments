@@ -1,0 +1,135 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "k1_matmul_transposed.baseline.end",
+  "size": "M64_N96_K8192",
+  "endpoint": {
+    "kernel": "k1_matmul_transposed",
+    "pipeline": "anchoring/pipelines/baseline.pipeline",
+    "boundary": "end"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse"
+  ],
+  "llvm_pipeline": "primary",
+  "llvm_pipeline_config": {
+    "name": "order-preserving",
+    "opt_passes": "function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+    "llc_flags": [
+      "-O2"
+    ],
+    "why": "Removes MLIR's raw address arithmetic so memory effects are not diluted by instruction overhead, while performing no vectorization, unrolling, interchange or loop-idiom (memset/memcpy) recognition: the executed loop order stays the one static contiguity analysis models."
+  },
+  "invocations": {
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K8192.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse)",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-c.mlir",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/kernel.ll",
+        "-S",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/opt.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O2",
+        "-filetype=obj",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/opt.ll",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/kernel.o",
+        "-o",
+        "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/prefix.mlir": "cabb66123a807cfa18a8f013bcecabe2d0ba9e9d53fb803f08e53f147eaf85c3",
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-a.mlir": "cf05a8f7655d0cb8ed11f281ceca29b0de1e8eb9b4d5fc59c9e2b6c4fe58a62d",
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-b.mlir": "cf05a8f7655d0cb8ed11f281ceca29b0de1e8eb9b4d5fc59c9e2b6c4fe58a62d",
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/stage-c.mlir": "59ad71c53f2c366945866304d1d43693af0bf6256531df8b1b5e7407b775e2b2",
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/kernel.ll": "6f96eec9cf4a7ee252b6af06492d12b0aaba82a95fa7d92e12b7071999c4dea4",
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/opt.ll": "54ebe91098ff6cd0b58efb30b1e3fcc97bd8b99cb555bf5b3ace5b069e4dd550",
+    "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/kernel.o": "ec7e3c8498b8efebba061dc31d6f8ae94d4e43a037fc8497b13f7743ed869975"
+  },
+  "dylib": "variants/M64_N96_K8192/k1_matmul_transposed.baseline.end/primary/kernel.dylib",
+  "dylib_sha256": "acf6fed47b1ca5e24b8ad04ee260046479523c84f07218c4b1b07edcb9dd4cfe",
+  "signature": {
+    "function": "matmul_transposed",
+    "symbol": "_mlir_ciface_matmul_transposed",
+    "family": "matmul_t",
+    "args": [
+      "8192x64",
+      "8192x96",
+      "64x96"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

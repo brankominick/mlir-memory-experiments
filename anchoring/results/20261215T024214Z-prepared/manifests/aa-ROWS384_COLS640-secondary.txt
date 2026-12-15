@@ -1,0 +1,5 @@
+anchor-bench-manifest 1
+# aa at ROWS384_COLS640, LLVM pipeline secondary; written by measure.py prepare
+seed 20261004
+variant aa.a aa/ROWS384_COLS640/secondary/a/kernel.dylib 4a5dbd2cfeae717dc41fd8cc2c7e98e93789afd4aff4b7f968509bcbd9b853bd _mlir_ciface_elementwise_chain ret=none out=3 args=640x384,384x640,384x640,384x640 family=chain
+variant aa.b aa/ROWS384_COLS640/secondary/b/kernel.dylib 4a5dbd2cfeae717dc41fd8cc2c7e98e93789afd4aff4b7f968509bcbd9b853bd _mlir_ciface_elementwise_chain ret=none out=3 args=640x384,384x640,384x640,384x640 family=chain

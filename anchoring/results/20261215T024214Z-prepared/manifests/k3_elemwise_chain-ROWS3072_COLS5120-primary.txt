@@ -1,0 +1,5 @@
+anchor-bench-manifest 1
+# k3_elemwise_chain at ROWS3072_COLS5120, LLVM pipeline primary; written by measure.py prepare
+seed 20261004
+variant k3_elemwise_chain.fold-fuse.before-linalg-fuse-elementwise-ops variants/ROWS3072_COLS5120/k3_elemwise_chain.fold-fuse.before-linalg-fuse-elementwise-ops/primary/kernel.dylib 53f1b8809ff114883b3c1db896c2010c04253a7dce22d22a08650169b958ddef _mlir_ciface_elementwise_chain ret=none out=3 args=5120x3072,3072x5120,3072x5120,3072x5120 family=chain
+variant k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops variants/ROWS3072_COLS5120/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/kernel.dylib c000edd74d52cf734da4baa739918ce7259f28c8084c92982a6af2fd0bac2470 _mlir_ciface_elementwise_chain ret=3072x5120 out=-1 args=5120x3072,3072x5120,3072x5120,3072x5120 family=chain

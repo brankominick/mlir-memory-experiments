@@ -1,0 +1,4211 @@
+{
+  "schema": "anchoring.calibration/v1",
+  "calibration_dir": "anchoring/results/20261215T024214Z-calibration",
+  "stride_rows": 528,
+  "passed": true,
+  "problems": [],
+  "aa": [
+    {
+      "run": "aa-M64_N96_K128-primary",
+      "size": "M64_N96_K128",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-M64_N96_K128-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 334833.0,
+          "bias_log": 0.00012250233442023944,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00012250233442023944,
+            "ratio": 0.9998775051686843,
+            "confidence_interval_log": [
+              -0.0003732273624693607,
+              0.000373537935648935
+            ],
+            "confidence_interval_ratio": [
+              0.9996268422781985,
+              1.000373607709631
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 334791.0,
+            "median_2nd": 334937.5,
+            "median_ratio_2nd_over_1st": 1.0003732970204675,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": false,
+          "unmeasurable_reason": "median l1d_ld_miss 3551.5 < 50000",
+          "median_count": 3551.5,
+          "bias_log": 0.00041587268103176426,
+          "delta_rel": null,
+          "eval_delta_rel": null,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00041587268103176426,
+            "ratio": 0.9995842137820253,
+            "confidence_interval_log": [
+              -0.017192400540372875,
+              0.013288559438969418
+            ],
+            "confidence_interval_ratio": [
+              0.9829545454545454,
+              1.013377244742861
+            ],
+            "delta": 0.15,
+            "delta_rel": 0.15,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3572.5,
+            "median_2nd": 3522.5,
+            "median_ratio_2nd_over_1st": 0.9815459402904079,
+            "within_band": false
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K128-secondary",
+      "size": "M64_N96_K128",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-M64_N96_K128-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 341375.0,
+          "bias_log": 0.00036499105776555905,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00036499105776555905,
+            "ratio": 0.9996350755433674,
+            "confidence_interval_log": [
+              -0.000733272284812375,
+              0.0002926360139530195
+            ],
+            "confidence_interval_ratio": [
+              0.9992669964936095,
+              1.0002926788360484
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 341375.0,
+            "median_2nd": 341375.0,
+            "median_ratio_2nd_over_1st": 0.9998192283264737,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": false,
+          "unmeasurable_reason": "median l1d_ld_miss 2573.0 < 50000",
+          "median_count": 2573.0,
+          "bias_log": 0.004325353933936734,
+          "delta_rel": null,
+          "eval_delta_rel": null,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.004325353933936734,
+            "ratio": 0.995683986937013,
+            "confidence_interval_log": [
+              -0.022869602534509374,
+              0.01368230600157806
+            ],
+            "confidence_interval_ratio": [
+              0.9773899246330822,
+              1.013776337115073
+            ],
+            "delta": 0.15,
+            "delta_rel": 0.15,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 2551.0,
+            "median_2nd": 2581.5,
+            "median_ratio_2nd_over_1st": 0.9881363424835862,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K1024-primary",
+      "size": "M64_N96_K1024",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-M64_N96_K1024-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3587708.5,
+          "bias_log": 8.135979471090915e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 8.135979471090915e-05,
+            "ratio": 1.0000813631045087,
+            "confidence_interval_log": [
+              -0.0008373378242715051,
+              0.0009987311194350288
+            ],
+            "confidence_interval_ratio": [
+              0.9991630126452172,
+              1.000999230017434
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3587499.5,
+            "median_2nd": 3588250.0,
+            "median_ratio_2nd_over_1st": 1.0003192020117193,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 4780333.0,
+          "bias_log": 0.0002714849598858864,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0002714849598858864,
+            "ratio": 1.0002715218152627,
+            "confidence_interval_log": [
+              -0.0005228812124694502,
+              0.0020937885147531837
+            ],
+            "confidence_interval_ratio": [
+              0.9994772554660885,
+              1.0020959820205708
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 4780941.0,
+            "median_2nd": 4777493.0,
+            "median_ratio_2nd_over_1st": 1.0003131062123698,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K1024-secondary",
+      "size": "M64_N96_K1024",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-M64_N96_K1024-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3595937.5,
+          "bias_log": 0.00020883457629951925,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00020883457629951925,
+            "ratio": 0.9997911872281228,
+            "confidence_interval_log": [
+              -0.0009411383981469132,
+              0.0006203704722559033
+            ],
+            "confidence_interval_ratio": [
+              0.9990593043336938,
+              1.0006205629418161
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3595167.0,
+            "median_2nd": 3596604.0,
+            "median_ratio_2nd_over_1st": 1.0006568125733808,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 4770338.0,
+          "bias_log": 0.0002533884081483024,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0002533884081483024,
+            "ratio": 1.0002534205137026,
+            "confidence_interval_log": [
+              -0.0020580628979737724,
+              0.001974687380339949
+            ],
+            "confidence_interval_ratio": [
+              0.9979440534613564,
+              1.0019766383594448
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 4769351.0,
+            "median_2nd": 4773300.5,
+            "median_ratio_2nd_over_1st": 0.9998928734422047,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K8192-primary",
+      "size": "M64_N96_K8192",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-M64_N96_K8192-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 31308500.5,
+          "bias_log": 0.0002350205940773753,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0002350205940773753,
+            "ratio": 1.000235048213581,
+            "confidence_interval_log": [
+              -0.00022607674291042027,
+              0.0006523610805548679
+            ],
+            "confidence_interval_ratio": [
+              0.9997739488105107,
+              1.0006525739143235
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 31289854.5,
+            "median_2nd": 31324792.0,
+            "median_ratio_2nd_over_1st": 1.001130464260418,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 50889808.5,
+          "bias_log": 4.9486118823765836e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -4.9486118823765836e-05,
+            "ratio": 0.999950515105594,
+            "confidence_interval_log": [
+              -0.0006086349860573136,
+              0.0004490147601873695
+            ],
+            "confidence_interval_ratio": [
+              0.9993915501946448,
+              1.0004491155824045
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 50877539.5,
+            "median_2nd": 50901148.0,
+            "median_ratio_2nd_over_1st": 1.0005868454091362,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K8192-secondary",
+      "size": "M64_N96_K8192",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-M64_N96_K8192-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 31416417.0,
+          "bias_log": 0.00015644626574754902,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00015644626574754902,
+            "ratio": 0.9998435659713313,
+            "confidence_interval_log": [
+              -0.00035067024225483845,
+              0.00010079113353086864
+            ],
+            "confidence_interval_ratio": [
+              0.9996493912353682,
+              1.0001007962131279
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 31405270.5,
+            "median_2nd": 31429146.0,
+            "median_ratio_2nd_over_1st": 1.000692844549985,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 50892312.5,
+          "bias_log": 8.209243348089503e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -8.209243348089503e-05,
+            "ratio": 0.9999179109360107,
+            "confidence_interval_log": [
+              -0.00043712340727910994,
+              0.0002950069199285848
+            ],
+            "confidence_interval_ratio": [
+              0.9995629721172383,
+              1.0002950504387493
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 50885625.0,
+            "median_2nd": 50913334.5,
+            "median_ratio_2nd_over_1st": 1.0007062264990552,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K65536-primary",
+      "size": "M64_N96_K65536",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-M64_N96_K65536-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 333502124.5,
+          "bias_log": 0.00011028902273187759,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00011028902273187759,
+            "ratio": 0.9998897170588789,
+            "confidence_interval_log": [
+              -0.0007879178790751716,
+              0.0008669423015614262
+            ],
+            "confidence_interval_ratio": [
+              0.9992123924467078,
+              1.0008673182046595
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 333442333.0,
+            "median_2nd": 333541187.0,
+            "median_ratio_2nd_over_1st": 1.0007554037152588,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 464585222.5,
+          "bias_log": 0.0002452929054811713,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0002452929054811713,
+            "ratio": 1.0002453229922459,
+            "confidence_interval_log": [
+              -0.0006461110746451878,
+              0.0012284315778969114
+            ],
+            "confidence_interval_ratio": [
+              0.9993540976101682,
+              1.0012291864090221
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 465018512.0,
+            "median_2nd": 464294299.5,
+            "median_ratio_2nd_over_1st": 0.9988179717264298,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-M64_N96_K65536-secondary",
+      "size": "M64_N96_K65536",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-M64_N96_K65536-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 335739125.0,
+          "bias_log": 0.0006289303277020341,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0006289303277020341,
+            "ratio": 1.0006291281458497,
+            "confidence_interval_log": [
+              -0.0008198512134022326,
+              0.001592144944670539
+            ],
+            "confidence_interval_ratio": [
+              0.999180484772778,
+              1.0015934130803623
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 335449563.0,
+            "median_2nd": 336196833.0,
+            "median_ratio_2nd_over_1st": 1.0024908462196906,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 465749821.0,
+          "bias_log": 0.0006617384443588802,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0006617384443588802,
+            "ratio": 0.9993384804562379,
+            "confidence_interval_log": [
+              -0.0015779948502854656,
+              0.0008887844351283244
+            ],
+            "confidence_interval_ratio": [
+              0.9984232495289609,
+              1.0008891795210544
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 466196367.0,
+            "median_2nd": 465338941.5,
+            "median_ratio_2nd_over_1st": 0.9983083880804562,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS64_COLS96-primary",
+      "size": "ROWS64_COLS96",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS64_COLS96-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 250/252 (0.9921)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 800187.5,
+          "bias_log": 0.0044609195045544085,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0044609195045544085,
+            "ratio": 0.9955490156181076,
+            "confidence_interval_log": [
+              -0.006188970107714262,
+              -0.0028221183551413293
+            ],
+            "confidence_interval_ratio": [
+              0.9938301421191227,
+              0.997181860077448
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 799500.0,
+            "median_2nd": 800792.0,
+            "median_ratio_2nd_over_1st": 1.0016124116373293,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": false,
+          "unmeasurable_reason": "median l1d_ld_miss 22769.0 < 50000",
+          "median_count": 22769.0,
+          "bias_log": 0.12487308676613093,
+          "delta_rel": null,
+          "eval_delta_rel": null,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.12487308676613093,
+            "ratio": 0.8826089102278576,
+            "confidence_interval_log": [
+              -0.14623421604932202,
+              -0.07720906412266816
+            ],
+            "confidence_interval_ratio": [
+              0.8639553272821789,
+              0.9256963034894614
+            ],
+            "delta": 0.15,
+            "delta_rel": 0.15,
+            "ci_level": 0.95,
+            "outcome": "inconclusive",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 22821.0,
+            "median_2nd": 22322.5,
+            "median_ratio_2nd_over_1st": 1.0011025655701056,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS64_COLS96-secondary",
+      "size": "ROWS64_COLS96",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS64_COLS96-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 251/252 (0.9960)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 747020.5,
+          "bias_log": 0.0069174836693157655,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0069174836693157655,
+            "ratio": 0.993106387047363,
+            "confidence_interval_log": [
+              -0.007916898684868553,
+              -0.005378569982731133
+            ],
+            "confidence_interval_ratio": [
+              0.9921143574193321,
+              0.9946358686268426
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 747249.5,
+            "median_2nd": 746875.5,
+            "median_ratio_2nd_over_1st": 1.0011412313676682,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": false,
+          "unmeasurable_reason": "median l1d_ld_miss 15154.5 < 50000",
+          "median_count": 15154.5,
+          "bias_log": 0.11964035385117198,
+          "delta_rel": null,
+          "eval_delta_rel": null,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.11964035385117198,
+            "ratio": 0.8872394716029349,
+            "confidence_interval_log": [
+              -0.1619286567533766,
+              -0.030176087251406546
+            ],
+            "confidence_interval_ratio": [
+              0.8505018799411915,
+              0.9702746655061494
+            ],
+            "delta": 0.15,
+            "delta_rel": 0.15,
+            "ci_level": 0.95,
+            "outcome": "inconclusive",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 14965.0,
+            "median_2nd": 15489.0,
+            "median_ratio_2nd_over_1st": 1.022364961215045,
+            "within_band": false
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS512_COLS768-primary",
+      "size": "ROWS512_COLS768",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS512_COLS768-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 251/252 (0.9960)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 407896.0,
+          "bias_log": 0.0033632656788656406,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0033632656788656406,
+            "ratio": 0.9966423837638474,
+            "confidence_interval_log": [
+              -0.005931634618903607,
+              0.00026126518256234984
+            ],
+            "confidence_interval_ratio": [
+              0.9940859227938506,
+              1.0002612993152826
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 404708.5,
+            "median_2nd": 417270.5,
+            "median_ratio_2nd_over_1st": 1.0019978565121823,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 403176.5,
+          "bias_log": 0.0004306580736420944,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0004306580736420944,
+            "ratio": 0.9995694346462355,
+            "confidence_interval_log": [
+              -0.0010142182494566848,
+              0.0004404436856958678
+            ],
+            "confidence_interval_ratio": [
+              0.9989862958960388,
+              1.000440540695258
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 403153.0,
+            "median_2nd": 403232.0,
+            "median_ratio_2nd_over_1st": 1.0000398384872402,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS512_COLS768-secondary",
+      "size": "ROWS512_COLS768",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS512_COLS768-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 398896.0,
+          "bias_log": 0.00667075404000687,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00667075404000687,
+            "ratio": 0.9933514460485185,
+            "confidence_interval_log": [
+              -0.01699090171586065,
+              0.0036960211807548506
+            ],
+            "confidence_interval_ratio": [
+              0.9831526295961941,
+              1.0037028598897813
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 399708.5,
+            "median_2nd": 397437.5,
+            "median_ratio_2nd_over_1st": 0.9895140813120579,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 401925.0,
+          "bias_log": 0.0008846516052029073,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0008846516052029073,
+            "ratio": 0.9991157395836646,
+            "confidence_interval_log": [
+              -0.002180938867437644,
+              0.001479912325588851
+            ],
+            "confidence_interval_ratio": [
+              0.9978214376517391,
+              1.001481007936237
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 401994.5,
+            "median_2nd": 401902.5,
+            "median_ratio_2nd_over_1st": 0.9995100697469521,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS2048_COLS3072-primary",
+      "size": "ROWS2048_COLS3072",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS2048_COLS3072-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 17863729.0,
+          "bias_log": 0.00245323374330901,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.00245323374330901,
+            "ratio": 1.0024562453834576,
+            "confidence_interval_log": [
+              -0.0023862392162652688,
+              0.005165880524616452
+            ],
+            "confidence_interval_ratio": [
+              0.9976166055892879,
+              1.0051792466915093
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 17846999.5,
+            "median_2nd": 17883062.0,
+            "median_ratio_2nd_over_1st": 1.0000120521535654,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 6580190.0,
+          "bias_log": 9.809116519468266e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -9.809116519468266e-05,
+            "ratio": 0.9999019136455863,
+            "confidence_interval_log": [
+              -0.00016650330340913156,
+              1.6643279960269112e-05
+            ],
+            "confidence_interval_ratio": [
+              0.9998335105574966,
+              1.0000166434184605
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 6580424.0,
+            "median_2nd": 6580131.0,
+            "median_ratio_2nd_over_1st": 0.999937553805263,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS2048_COLS3072-secondary",
+      "size": "ROWS2048_COLS3072",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS2048_COLS3072-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 17772375.0,
+          "bias_log": 0.0008550495933975267,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0008550495933975267,
+            "ratio": 0.9991453158573391,
+            "confidence_interval_log": [
+              -0.0022428332296847266,
+              0.001516711596839121
+            ],
+            "confidence_interval_ratio": [
+              0.9977596800414629,
+              1.0015178623856045
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 17778604.0,
+            "median_2nd": 17758958.5,
+            "median_ratio_2nd_over_1st": 0.9982621781073366,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 6573344.0,
+          "bias_log": 5.979106482229615e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 5.979106482229615e-05,
+            "ratio": 1.0000597928523436,
+            "confidence_interval_log": [
+              -1.9399965555527705e-05,
+              0.00011395798137654836
+            ],
+            "confidence_interval_ratio": [
+              0.9999806002226226,
+              1.000113964474834
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 6573131.5,
+            "median_2nd": 6573515.0,
+            "median_ratio_2nd_over_1st": 1.0000393229226772,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS4096_COLS6144-primary",
+      "size": "ROWS4096_COLS6144",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS4096_COLS6144-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 89123666.5,
+          "bias_log": 0.00013314669719935278,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00013314669719935278,
+            "ratio": 0.9998668621664287,
+            "confidence_interval_log": [
+              -0.001681487028338941,
+              0.0026050165540216583
+            ],
+            "confidence_interval_ratio": [
+              0.9983199258789349,
+              1.002608412557887
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 88914208.5,
+            "median_2nd": 89258875.5,
+            "median_ratio_2nd_over_1st": 1.0039458434851483,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 26261552.5,
+          "bias_log": 1.2983622665539842e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -1.2983622665539842e-05,
+            "ratio": 0.9999870164616214,
+            "confidence_interval_log": [
+              -5.106559303251822e-05,
+              2.990255528537035e-05
+            ],
+            "confidence_interval_ratio": [
+              0.9999489357107927,
+              1.0000299030023712
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 26261410.0,
+            "median_2nd": 26262127.0,
+            "median_ratio_2nd_over_1st": 0.9999870928829714,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS4096_COLS6144-secondary",
+      "size": "ROWS4096_COLS6144",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS4096_COLS6144-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 92385167.0,
+          "bias_log": 0.00044771034182953737,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.00044771034182953737,
+            "ratio": 1.000447810579063,
+            "confidence_interval_log": [
+              -0.001180974371116823,
+              0.001492328786377503
+            ],
+            "confidence_interval_ratio": [
+              0.9988197227046792,
+              1.0014934428631015
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 92256687.5,
+            "median_2nd": 92496666.5,
+            "median_ratio_2nd_over_1st": 1.0030168237169081,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 26297946.0,
+          "bias_log": 0.00016427124578879444,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00016427124578879444,
+            "ratio": 0.9998357422459935,
+            "confidence_interval_log": [
+              -0.0002144006201593861,
+              -8.650626951325454e-05
+            ],
+            "confidence_interval_ratio": [
+              0.9997856223620111,
+              0.9999134974720462
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 26298272.0,
+            "median_2nd": 26297748.5,
+            "median_ratio_2nd_over_1st": 0.9999897903424237,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS48_COLS80-primary",
+      "size": "ROWS48_COLS80",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS48_COLS80-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 250/252 (0.9921)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 643041.5,
+          "bias_log": 0.005872604552806938,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.005872604552806938,
+            "ratio": 0.9941446054835834,
+            "confidence_interval_log": [
+              -0.008044956563968983,
+              -0.0033107166438199934
+            ],
+            "confidence_interval_ratio": [
+              0.9919873174933012,
+              0.9966947577354885
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 643208.5,
+            "median_2nd": 642229.0,
+            "median_ratio_2nd_over_1st": 0.9972087633779114,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": false,
+          "unmeasurable_reason": "median l1d_ld_miss 6281.0 < 50000",
+          "median_count": 6281.0,
+          "bias_log": 0.4036386871039729,
+          "delta_rel": null,
+          "eval_delta_rel": null,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.4036386871039729,
+            "ratio": 0.6678853932846206,
+            "confidence_interval_log": [
+              -0.4922898308742005,
+              -0.26765929742697764
+            ],
+            "confidence_interval_ratio": [
+              0.6112251882272416,
+              0.7651684315516285
+            ],
+            "delta": 0.15,
+            "delta_rel": 0.15,
+            "ci_level": 0.95,
+            "outcome": "faster",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 6045.0,
+            "median_2nd": 6301.5,
+            "median_ratio_2nd_over_1st": 0.925945916365777,
+            "within_band": false
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS48_COLS80-secondary",
+      "size": "ROWS48_COLS80",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS48_COLS80-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 251/252 (0.9960)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 620145.5,
+          "bias_log": 0.007096705848542268,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.007096705848542268,
+            "ratio": 0.9929284163051012,
+            "confidence_interval_log": [
+              -0.01677053321137028,
+              0.002750419566030904
+            ],
+            "confidence_interval_ratio": [
+              0.9833693093446831,
+              1.0027542054400438
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 615542.0,
+            "median_2nd": 632208.5,
+            "median_ratio_2nd_over_1st": 1.0082425064995197,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": false,
+          "unmeasurable_reason": "median l1d_ld_miss 5992.0 < 50000",
+          "median_count": 5992.0,
+          "bias_log": 0.615446145191057,
+          "delta_rel": null,
+          "eval_delta_rel": null,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.615446145191057,
+            "ratio": 0.5403997447718618,
+            "confidence_interval_log": [
+              -0.8278154179859089,
+              -0.46089312192347065
+            ],
+            "confidence_interval_ratio": [
+              0.43700291300828775,
+              0.6307200839452495
+            ],
+            "delta": 0.15,
+            "delta_rel": 0.15,
+            "ci_level": 0.95,
+            "outcome": "faster",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 6079.0,
+            "median_2nd": 5917.0,
+            "median_ratio_2nd_over_1st": 1.028430397712727,
+            "within_band": false
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS384_COLS640-primary",
+      "size": "ROWS384_COLS640",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS384_COLS640-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 250/252 (0.9921)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 229458.0,
+          "bias_log": 0.0005358068717830782,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0005358068717830782,
+            "ratio": 0.9994643366470849,
+            "confidence_interval_log": [
+              -0.002222125960274846,
+              0.0011787924473714447
+            ],
+            "confidence_interval_ratio": [
+              0.9977803411338805,
+              1.0011794874962678
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 229062.5,
+            "median_2nd": 229604.0,
+            "median_ratio_2nd_over_1st": 1.0009772226447626,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 380505.0,
+          "bias_log": 1.5434071812923028e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 1.5434071812923028e-05,
+            "ratio": 1.0000154341909189,
+            "confidence_interval_log": [
+              -0.0012374738716692678,
+              0.0012840157225249705
+            ],
+            "confidence_interval_ratio": [
+              0.9987632914833874,
+              1.0012848404236514
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 380678.0,
+            "median_2nd": 380300.0,
+            "median_ratio_2nd_over_1st": 0.9987942992801965,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS384_COLS640-secondary",
+      "size": "ROWS384_COLS640",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS384_COLS640-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 223291.5,
+          "bias_log": 0.0009331713768822804,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0009331713768822804,
+            "ratio": 0.999067263892123,
+            "confidence_interval_log": [
+              -0.0029926057115419948,
+              0.000749089695612199
+            ],
+            "confidence_interval_ratio": [
+              0.9970118676694626,
+              1.000749370333368
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 223354.5,
+            "median_2nd": 223250.0,
+            "median_ratio_2nd_over_1st": 1.0004669262688732,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 376214.0,
+          "bias_log": 0.00022273582267496803,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.00022273582267496803,
+            "ratio": 1.0002227606301402,
+            "confidence_interval_log": [
+              -0.0012099412705635173,
+              0.001090261508261856
+            ],
+            "confidence_interval_ratio": [
+              0.9987907904132477,
+              1.0010908560593925
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 375940.5,
+            "median_2nd": 376624.0,
+            "median_ratio_2nd_over_1st": 1.0013191417990912,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS1536_COLS2560-primary",
+      "size": "ROWS1536_COLS2560",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS1536_COLS2560-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3765667.0,
+          "bias_log": 0.0012434532545883123,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0012434532545883123,
+            "ratio": 1.001244226663119,
+            "confidence_interval_log": [
+              -0.0008964228223805875,
+              0.00425717474636383
+            ],
+            "confidence_interval_ratio": [
+              0.9991039788445275,
+              1.004266249387649
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3751229.0,
+            "median_2nd": 3771291.5,
+            "median_ratio_2nd_over_1st": 1.0053898632233564,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 5403525.5,
+          "bias_log": 3.828013757374505e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 3.828013757374505e-05,
+            "ratio": 1.0000382808702675,
+            "confidence_interval_log": [
+              -0.0002364402150086376,
+              0.000394437017368023
+            ],
+            "confidence_interval_ratio": [
+              0.9997635877347761,
+              1.0003945148178772
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 5403793.5,
+            "median_2nd": 5403388.5,
+            "median_ratio_2nd_over_1st": 0.9999182173707246,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS1536_COLS2560-secondary",
+      "size": "ROWS1536_COLS2560",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS1536_COLS2560-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3754354.5,
+          "bias_log": 0.001182202425102087,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.001182202425102087,
+            "ratio": 0.9988184961008914,
+            "confidence_interval_log": [
+              -0.002443722021448761,
+              0.0009836468196155962
+            ],
+            "confidence_interval_ratio": [
+              0.9975592614364682,
+              1.0009841307588105
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3759104.0,
+            "median_2nd": 3747896.0,
+            "median_ratio_2nd_over_1st": 0.9978915995915878,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 5413018.0,
+          "bias_log": 9.207772885580082e-06,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -9.207772885580082e-06,
+            "ratio": 0.9999907922695058,
+            "confidence_interval_log": [
+              -0.0003990267944985596,
+              0.00022423481943793303
+            ],
+            "confidence_interval_ratio": [
+              0.9996010528061049,
+              1.0002242599619442
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 5412798.5,
+            "median_2nd": 5413682.5,
+            "median_ratio_2nd_over_1st": 0.9999772904253225,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS3072_COLS5120-primary",
+      "size": "ROWS3072_COLS5120",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-ROWS3072_COLS5120-primary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 48324271.5,
+          "bias_log": 7.351744545048422e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 7.351744545048422e-05,
+            "ratio": 1.000073520147924,
+            "confidence_interval_log": [
+              -0.0015707071657869139,
+              0.0013221480257210093
+            ],
+            "confidence_interval_ratio": [
+              0.9984305257491128,
+              1.0013230224487517
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 48174895.5,
+            "median_2nd": 48432583.5,
+            "median_ratio_2nd_over_1st": 1.0040289693760958,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 16708909.0,
+          "bias_log": 0.0002527119751349527,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0002527119751349527,
+            "ratio": 1.0002527439094961,
+            "confidence_interval_log": [
+              9.551498221607923e-05,
+              0.0004041817203406519
+            ],
+            "confidence_interval_ratio": [
+              1.0000955195439172,
+              1.000404263412778
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 16708790.0,
+            "median_2nd": 16709207.0,
+            "median_ratio_2nd_over_1st": 0.9999595433067816,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "run": "aa-ROWS3072_COLS5120-secondary",
+      "size": "ROWS3072_COLS5120",
+      "llvm_pipeline": "secondary",
+      "r_checks": {
+        "run": "aa-ROWS3072_COLS5120-secondary",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 44867124.5,
+          "bias_log": 1.9966568963882035e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 1.9966568963882035e-05,
+            "ratio": 1.0000199667682972,
+            "confidence_interval_log": [
+              -0.0020859687307637187,
+              0.0023358190378363055
+            ],
+            "confidence_interval_ratio": [
+              0.9979162053900305,
+              1.0023385491884238
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 44837250.0,
+            "median_2nd": 44894979.5,
+            "median_ratio_2nd_over_1st": 1.0042176077923965,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 16820399.5,
+          "bias_log": 0.0004078742189016671,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0004078742189016671,
+            "ratio": 0.9995922089504796,
+            "confidence_interval_log": [
+              -0.0005646644090560695,
+              -0.0002391084294216429
+            ],
+            "confidence_interval_ratio": [
+              0.9994354949838887,
+              0.9997609201547206
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 16820610.5,
+            "median_2nd": 16820207.0,
+            "median_ratio_2nd_over_1st": 0.9999899539174123,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "diagnostics": {
+    "counters-rotate1": {
+      "run": "counters-rotate1",
+      "size": "M64_N96_K1024",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "counters-rotate1",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3838479.5,
+          "bias_log": 0.0008125586369119175,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": 0.0008125586369119175,
+            "ratio": 1.0008128888521148,
+            "confidence_interval_log": [
+              -0.0015092357074538323,
+              0.0040299204739507825
+            ],
+            "confidence_interval_ratio": [
+              0.9984919026160183,
+              1.0040380515222875
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3815833.5,
+            "median_2nd": 3844417.0,
+            "median_ratio_2nd_over_1st": 1.0072499463086593,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 4790459.5,
+          "bias_log": 9.439526423559013e-05,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -9.439526423559013e-05,
+            "ratio": 0.9999056091908571,
+            "confidence_interval_log": [
+              -0.0011010401141526573,
+              0.000933875968715717
+            ],
+            "confidence_interval_ratio": [
+              0.9988995658081119,
+              1.0009343121666525
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 4786217.0,
+            "median_2nd": 4792834.5,
+            "median_ratio_2nd_over_1st": 1.0005238317804404,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    "counters-user-only": {
+      "run": "counters-user-only",
+      "size": "M64_N96_K1024",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "counters-user-only",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3846396.0,
+          "bias_log": 0.00013018429743693507,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.00013018429743693507,
+            "ratio": 0.999869824176171,
+            "confidence_interval_log": [
+              -0.00244536644387648,
+              0.001697290528195072
+            ],
+            "confidence_interval_ratio": [
+              0.9975576210289945,
+              1.001698731741034
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3829146.0,
+            "median_2nd": 3852709.0,
+            "median_ratio_2nd_over_1st": 1.005615702566843,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 4792804.5,
+          "bias_log": 0.0004805082638818076,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0004805082638818076,
+            "ratio": 0.9995196071617256,
+            "confidence_interval_log": [
+              -0.0019494329649978387,
+              0.00029281534595515095
+            ],
+            "confidence_interval_ratio": [
+              0.9980524659453115,
+              1.0002928582205532
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 4785826.5,
+            "median_2nd": 4797418.0,
+            "median_ratio_2nd_over_1st": 1.000261830922379,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    },
+    "aa-align-offset-4096": {
+      "run": "aa-align-offset-4096",
+      "size": "M64_N96_K1024",
+      "llvm_pipeline": "primary",
+      "r_checks": {
+        "run": "aa-align-offset-4096",
+        "valid": true,
+        "failed": [],
+        "checks": [
+          {
+            "check": "R1",
+            "verdict": "PASS",
+            "evidence": [
+              "status='complete', inputs_unchanged=True"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R2",
+            "verdict": "PASS",
+            "evidence": [
+              "samples=252, expected=252 (126 rounds x 2 variants)",
+              "dead_cfg=0/252, dead_l1d=0/252",
+              "minflt==0 on 252/252 (1.0000)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R3",
+            "verdict": "PASS",
+            "evidence": [
+              "excluded 0/252 (0.0000) below 3.589 GHz"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R4",
+            "verdict": "PASS",
+            "evidence": [
+              "driver sha256=e109500d2aa5ee3e576308ac86158d238ddb9f505958f00e557966d08cd12ffc",
+              "verified 2 variant dylib hash(es)"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R5",
+            "verdict": "PASS",
+            "evidence": [
+              "start='performance'",
+              "end='performance'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R6",
+            "verdict": "PASS",
+            "evidence": [
+              "schedule='interleaved-balanced-latin'"
+            ],
+            "failures": []
+          },
+          {
+            "check": "R7",
+            "verdict": "PASS",
+            "evidence": [
+              "active=True, timeouts=0/126"
+            ],
+            "failures": []
+          }
+        ]
+      },
+      "metrics": {
+        "wall_ns": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 3853937.5,
+          "bias_log": 0.0006001040669214145,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.05,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0006001040669214145,
+            "ratio": 0.9994000759595109,
+            "confidence_interval_log": [
+              -0.0012687112356975895,
+              0.0005939700686608679
+            ],
+            "confidence_interval_ratio": [
+              0.9987320932381513,
+              1.0005941465038128
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 3840896.0,
+            "median_2nd": 3857708.5,
+            "median_ratio_2nd_over_1st": 1.00436932074884,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        },
+        "l1d_ld_miss": {
+          "measurable": true,
+          "unmeasurable_reason": null,
+          "median_count": 4787813.5,
+          "bias_log": 0.0008765545140094449,
+          "delta_rel": 0.02,
+          "eval_delta_rel": 0.02,
+          "delta_cap": 0.15,
+          "within_delta_cap": true,
+          "summary": {
+            "n_rounds": 126,
+            "n_dropped": 0,
+            "median_log_ratio": -0.0008765545140094449,
+            "ratio": 0.9991238295476734,
+            "confidence_interval_log": [
+              -0.002124407821180304,
+              0.0007910960010717249
+            ],
+            "confidence_interval_ratio": [
+              0.9978778471360161,
+              1.0007914090000452
+            ],
+            "delta": 0.02,
+            "delta_rel": 0.02,
+            "ci_level": 0.95,
+            "outcome": "null",
+            "n_dropped_zero": 0
+          },
+          "order_check": {
+            "n_pairs": 126,
+            "median_1st": 4788130.5,
+            "median_2nd": 4787477.5,
+            "median_ratio_2nd_over_1st": 0.999276380603553,
+            "within_band": true
+          },
+          "pass_equivalence": true,
+          "pass_order": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "faults": {
+    "fault-blocked": {
+      "expected": "only R6 FAIL",
+      "failed": [
+        "R6"
+      ],
+      "tripped": true
+    },
+    "fault-corrupt-output": {
+      "expected": "R1 FAIL, correctness-failed, no samples, exit 3",
+      "status": "correctness-failed",
+      "no_samples": true,
+      "failed": [
+        "R1",
+        "R2",
+        "R5",
+        "R7"
+      ],
+      "exit_code": 3,
+      "tripped": true
+    },
+    "fault-wrong-dylib": {
+      "expected": "exit 4, no samples",
+      "exit_code": 4,
+      "tripped": true
+    }
+  },
+  "calibrated_deltas": {
+    "M64_N96_K128/primary/wall_ns": 0.02,
+    "M64_N96_K128/secondary/wall_ns": 0.02,
+    "M64_N96_K1024/primary/wall_ns": 0.02,
+    "M64_N96_K1024/primary/l1d_ld_miss": 0.02,
+    "M64_N96_K1024/secondary/wall_ns": 0.02,
+    "M64_N96_K1024/secondary/l1d_ld_miss": 0.02,
+    "M64_N96_K8192/primary/wall_ns": 0.02,
+    "M64_N96_K8192/primary/l1d_ld_miss": 0.02,
+    "M64_N96_K8192/secondary/wall_ns": 0.02,
+    "M64_N96_K8192/secondary/l1d_ld_miss": 0.02,
+    "M64_N96_K65536/primary/wall_ns": 0.02,
+    "M64_N96_K65536/primary/l1d_ld_miss": 0.02,
+    "M64_N96_K65536/secondary/wall_ns": 0.02,
+    "M64_N96_K65536/secondary/l1d_ld_miss": 0.02,
+    "ROWS64_COLS96/primary/wall_ns": 0.02,
+    "ROWS64_COLS96/secondary/wall_ns": 0.02,
+    "ROWS512_COLS768/primary/wall_ns": 0.02,
+    "ROWS512_COLS768/primary/l1d_ld_miss": 0.02,
+    "ROWS512_COLS768/secondary/wall_ns": 0.02,
+    "ROWS512_COLS768/secondary/l1d_ld_miss": 0.02,
+    "ROWS2048_COLS3072/primary/wall_ns": 0.02,
+    "ROWS2048_COLS3072/primary/l1d_ld_miss": 0.02,
+    "ROWS2048_COLS3072/secondary/wall_ns": 0.02,
+    "ROWS2048_COLS3072/secondary/l1d_ld_miss": 0.02,
+    "ROWS4096_COLS6144/primary/wall_ns": 0.02,
+    "ROWS4096_COLS6144/primary/l1d_ld_miss": 0.02,
+    "ROWS4096_COLS6144/secondary/wall_ns": 0.02,
+    "ROWS4096_COLS6144/secondary/l1d_ld_miss": 0.02,
+    "ROWS48_COLS80/primary/wall_ns": 0.02,
+    "ROWS48_COLS80/secondary/wall_ns": 0.02,
+    "ROWS384_COLS640/primary/wall_ns": 0.02,
+    "ROWS384_COLS640/primary/l1d_ld_miss": 0.02,
+    "ROWS384_COLS640/secondary/wall_ns": 0.02,
+    "ROWS384_COLS640/secondary/l1d_ld_miss": 0.02,
+    "ROWS1536_COLS2560/primary/wall_ns": 0.02,
+    "ROWS1536_COLS2560/primary/l1d_ld_miss": 0.02,
+    "ROWS1536_COLS2560/secondary/wall_ns": 0.02,
+    "ROWS1536_COLS2560/secondary/l1d_ld_miss": 0.02,
+    "ROWS3072_COLS5120/primary/wall_ns": 0.02,
+    "ROWS3072_COLS5120/primary/l1d_ld_miss": 0.02,
+    "ROWS3072_COLS5120/secondary/wall_ns": 0.02,
+    "ROWS3072_COLS5120/secondary/l1d_ld_miss": 0.02
+  },
+  "merged_deltas": {
+    "M64_N96_K128/primary/wall_ns": 0.02,
+    "M64_N96_K128/secondary/wall_ns": 0.02,
+    "M64_N96_K1024/primary/wall_ns": 0.02,
+    "M64_N96_K1024/primary/l1d_ld_miss": 0.02,
+    "M64_N96_K1024/secondary/wall_ns": 0.02,
+    "M64_N96_K1024/secondary/l1d_ld_miss": 0.02,
+    "M64_N96_K8192/primary/wall_ns": 0.02,
+    "M64_N96_K8192/primary/l1d_ld_miss": 0.02,
+    "M64_N96_K8192/secondary/wall_ns": 0.02,
+    "M64_N96_K8192/secondary/l1d_ld_miss": 0.02,
+    "M64_N96_K65536/primary/wall_ns": 0.02,
+    "M64_N96_K65536/primary/l1d_ld_miss": 0.02,
+    "M64_N96_K65536/secondary/wall_ns": 0.02,
+    "M64_N96_K65536/secondary/l1d_ld_miss": 0.02,
+    "ROWS64_COLS96/primary/wall_ns": 0.02,
+    "ROWS64_COLS96/secondary/wall_ns": 0.02,
+    "ROWS512_COLS768/primary/wall_ns": 0.02,
+    "ROWS512_COLS768/primary/l1d_ld_miss": 0.02,
+    "ROWS512_COLS768/secondary/wall_ns": 0.02,
+    "ROWS512_COLS768/secondary/l1d_ld_miss": 0.02,
+    "ROWS2048_COLS3072/primary/wall_ns": 0.02,
+    "ROWS2048_COLS3072/primary/l1d_ld_miss": 0.02,
+    "ROWS2048_COLS3072/secondary/wall_ns": 0.02,
+    "ROWS2048_COLS3072/secondary/l1d_ld_miss": 0.02,
+    "ROWS4096_COLS6144/primary/wall_ns": 0.02,
+    "ROWS4096_COLS6144/primary/l1d_ld_miss": 0.02,
+    "ROWS4096_COLS6144/secondary/wall_ns": 0.02,
+    "ROWS4096_COLS6144/secondary/l1d_ld_miss": 0.02,
+    "ROWS48_COLS80/primary/wall_ns": 0.02,
+    "ROWS48_COLS80/secondary/wall_ns": 0.02,
+    "ROWS384_COLS640/primary/wall_ns": 0.02,
+    "ROWS384_COLS640/primary/l1d_ld_miss": 0.02,
+    "ROWS384_COLS640/secondary/wall_ns": 0.02,
+    "ROWS384_COLS640/secondary/l1d_ld_miss": 0.02,
+    "ROWS1536_COLS2560/primary/wall_ns": 0.02,
+    "ROWS1536_COLS2560/primary/l1d_ld_miss": 0.02,
+    "ROWS1536_COLS2560/secondary/wall_ns": 0.02,
+    "ROWS1536_COLS2560/secondary/l1d_ld_miss": 0.02,
+    "ROWS3072_COLS5120/primary/wall_ns": 0.02,
+    "ROWS3072_COLS5120/primary/l1d_ld_miss": 0.02,
+    "ROWS3072_COLS5120/secondary/wall_ns": 0.02,
+    "ROWS3072_COLS5120/secondary/l1d_ld_miss": 0.02
+  },
+  "unmeasurable_keys": [
+    "M64_N96_K128/primary/l1d_ld_miss",
+    "M64_N96_K128/secondary/l1d_ld_miss",
+    "ROWS48_COLS80/primary/l1d_ld_miss",
+    "ROWS48_COLS80/secondary/l1d_ld_miss",
+    "ROWS64_COLS96/primary/l1d_ld_miss",
+    "ROWS64_COLS96/secondary/l1d_ld_miss"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops",
+  "size": "ROWS384_COLS640",
+  "endpoint": {
+    "kernel": "k3_elemwise_chain",
+    "pipeline": "attribution/pipelines/fold-fuse.pipeline",
+    "boundary": "after:linalg-fuse-elementwise-ops"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse",
+    "linalg-fold-into-elementwise",
+    "linalg-fuse-elementwise-ops"
+  ],
+  "llvm_pipeline": "primary",
+  "llvm_pipeline_config": {
+    "name": "order-preserving",
+    "opt_passes": "function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+    "llc_flags": [
+      "-O2"
+    ],
+    "why": "Removes MLIR's raw address arithmetic so memory effects are not diluted by instruction overhead, while performing no vectorization, unrolling, interchange or loop-idiom (memset/memcpy) recognition: the executed loop order stays the one static contiguity analysis models."
+  },
+  "invocations": {
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/k3_elemwise_chain.ROWS384_COLS640.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops)",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-c.mlir",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=function(sroa,early-cse,instcombine,simplifycfg,loop-simplify,lcssa,loop(loop-rotate),loop-mssa(licm),loop(indvars))",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/kernel.ll",
+        "-S",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/opt.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O2",
+        "-filetype=obj",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/opt.ll",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/kernel.o",
+        "-o",
+        "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/prefix.mlir": "7987ee22007b1f62efe4e907aa5108f601d00a6ca1e21544f782b69730a815f9",
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-a.mlir": "ed4fee33fbd76dba1f5a3b67a2e9190ea5e232ff08afd20fe96321a22a22b57e",
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-b.mlir": "ed4fee33fbd76dba1f5a3b67a2e9190ea5e232ff08afd20fe96321a22a22b57e",
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/stage-c.mlir": "338e1142916ae53d7acecb2b32d10770bd938e6bdf412df43fc6ef56383e8c07",
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/kernel.ll": "07c6c6dea106d0d80fe7f9f404c462e3f65078082fc9da4ac32cb5568f5a6bff",
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/opt.ll": "e6a0eb320d064253e4b0444ba1454080ce061313796ed91c62eaa9bf4c6a6ce1",
+    "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/kernel.o": "fb2d26936ec212c2b79d22c29a8ee15fe03a9b0553705ea85b5bd2e6b97c7216"
+  },
+  "dylib": "variants/ROWS384_COLS640/k3_elemwise_chain.fold-fuse.after-linalg-fuse-elementwise-ops/primary/kernel.dylib",
+  "dylib_sha256": "d1d59d3024891315af7ab2709afe882493952c505014274ce4cce664334f0b8c",
+  "signature": {
+    "function": "elementwise_chain",
+    "symbol": "_mlir_ciface_elementwise_chain",
+    "family": "chain",
+    "args": [
+      "640x384",
+      "384x640",
+      "384x640",
+      "384x640"
+    ],
+    "ret": "384x640",
+    "out": -1
+  }
+}

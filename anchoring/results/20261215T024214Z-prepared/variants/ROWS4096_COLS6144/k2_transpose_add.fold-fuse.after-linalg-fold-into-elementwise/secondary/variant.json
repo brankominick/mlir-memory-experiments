@@ -1,0 +1,139 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise",
+  "size": "ROWS4096_COLS6144",
+  "endpoint": {
+    "kernel": "k2_transpose_add",
+    "pipeline": "attribution/pipelines/fold-fuse.pipeline",
+    "boundary": "after:linalg-fold-into-elementwise"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse",
+    "linalg-fold-into-elementwise"
+  ],
+  "llvm_pipeline": "secondary",
+  "llvm_pipeline_config": {
+    "name": "O3",
+    "opt_passes": "default<O3>",
+    "llc_flags": [
+      "-O3"
+    ],
+    "remarks_filter": "loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm",
+    "why": "Realistic optimization. LoopInterchange is off by default at the pin (PassBuilderPipelines.cpp:211), so loops are not reordered; vectorization and unrolling may change access batching -- recorded via remarks."
+  },
+  "invocations": {
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-c.mlir",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=default<O3>",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/kernel.ll",
+        "-S",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/opt.ll",
+        "-pass-remarks-output=variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/remarks.yaml",
+        "-pass-remarks-filter=loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O3",
+        "-filetype=obj",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/opt.ll",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/kernel.o",
+        "-o",
+        "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/prefix.mlir": "ad82491efbfe99d68c4dfa8e467542ec6fcdf64f56b40d9e4161b2c734bfded2",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-a.mlir": "af2b2d646237cc5b1250c5c3dbfc98c0f2e07c5f7de3c95a1d77ca4ea7b64209",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-b.mlir": "af2b2d646237cc5b1250c5c3dbfc98c0f2e07c5f7de3c95a1d77ca4ea7b64209",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/stage-c.mlir": "d221c32a7d93c529ca26b7c092a3ce8756db39edefd85b0d064c2d650936b125",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/kernel.ll": "6472272b10c8bfd63e683bc574eb4832272683be3584c4220bb66a944f925a7c",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/opt.ll": "d8c0bd9ef30b502984c8ece69a431a51c80b36987dffe2d9e8d98fe512063e2f",
+    "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/kernel.o": "b08e7710f6f0d3617e297e12d1f60ed5b23214c8029b3e997c4669a506ba72ec"
+  },
+  "dylib": "variants/ROWS4096_COLS6144/k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise/secondary/kernel.dylib",
+  "dylib_sha256": "72b7365370e60bb35544f58f6b16cca704dfa39ca0404689e07b571ae518b30c",
+  "signature": {
+    "function": "transpose_elementwise",
+    "symbol": "_mlir_ciface_transpose_elementwise",
+    "family": "transpose_add",
+    "args": [
+      "6144x4096",
+      "4096x6144",
+      "4096x6144"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

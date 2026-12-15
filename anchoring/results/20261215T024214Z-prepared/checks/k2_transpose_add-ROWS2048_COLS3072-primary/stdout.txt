@@ -1,0 +1,9 @@
+k2_transpose_add.fold-fuse.before-linalg-fold-into-elementwise: bit-exact
+k2_transpose_add.fold-fuse.after-linalg-fold-into-elementwise: bit-exact
+k2_transpose_add.tile-fuse.before-transform-interpreter-tile_add: bit-exact
+k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add: bit-exact
+k2_transpose_add.tile-fuse.after-transform-interpreter-fuse_transpose: bit-exact
+k2_transpose_add.fuse-tile.before-transform-interpreter-tile_add: bit-exact
+k2_transpose_add.fuse-tile.after-transform-interpreter-tile_add: bit-exact
+k2_transpose_add.tile-fuse.end: bit-exact
+k2_transpose_add.fuse-tile.end: bit-exact

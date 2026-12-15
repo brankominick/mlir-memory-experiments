@@ -1,0 +1,5 @@
+anchor-bench-manifest 1
+# aa at ROWS4096_COLS6144, LLVM pipeline primary; written by measure.py prepare
+seed 20261004
+variant aa.a aa/ROWS4096_COLS6144/primary/a/kernel.dylib 1aeb4ba842cfe14518a223c8267ea613d9270b33061f006c39a116a958c75639 _mlir_ciface_transpose_elementwise ret=none out=2 args=6144x4096,4096x6144,4096x6144 family=transpose_add
+variant aa.b aa/ROWS4096_COLS6144/primary/b/kernel.dylib 1aeb4ba842cfe14518a223c8267ea613d9270b33061f006c39a116a958c75639 _mlir_ciface_transpose_elementwise ret=none out=2 args=6144x4096,4096x6144,4096x6144 family=transpose_add

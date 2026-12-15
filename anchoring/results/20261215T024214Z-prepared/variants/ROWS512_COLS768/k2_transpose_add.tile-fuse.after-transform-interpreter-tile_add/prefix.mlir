@@ -1,0 +1,20 @@
+#map = affine_map<(d0) -> (d0 * 32)>
+module {
+  func.func @transpose_elementwise(%arg0: tensor<768x512xf32>, %arg1: tensor<512x768xf32>, %arg2: tensor<512x768xf32>) -> tensor<512x768xf32> {
+    %0 = tensor.empty() : tensor<512x768xf32>
+    %transposed = linalg.transpose ins(%arg0 : tensor<768x512xf32>) outs(%0 : tensor<512x768xf32>) permutation = [1, 0] 
+    %1 = scf.forall (%arg3, %arg4) in (16, 24) shared_outs(%arg5 = %arg2) -> (tensor<512x768xf32>) {
+      %2 = affine.apply #map(%arg3)
+      %3 = affine.apply #map(%arg4)
+      %extracted_slice = tensor.extract_slice %transposed[%2, %3] [32, 32] [1, 1] : tensor<512x768xf32> to tensor<32x32xf32>
+      %extracted_slice_0 = tensor.extract_slice %arg1[%2, %3] [32, 32] [1, 1] : tensor<512x768xf32> to tensor<32x32xf32>
+      %extracted_slice_1 = tensor.extract_slice %arg5[%2, %3] [32, 32] [1, 1] : tensor<512x768xf32> to tensor<32x32xf32>
+      %4 = linalg.elementwise kind=#linalg.elementwise_kind<add> ins(%extracted_slice, %extracted_slice_0 : tensor<32x32xf32>, tensor<32x32xf32>) outs(%extracted_slice_1 : tensor<32x32xf32>) -> tensor<32x32xf32>
+      scf.forall.in_parallel {
+        tensor.parallel_insert_slice %4 into %arg5[%2, %3] [32, 32] [1, 1] : tensor<32x32xf32> into tensor<512x768xf32>
+      }
+    }
+    return %1 : tensor<512x768xf32>
+  }
+}
+

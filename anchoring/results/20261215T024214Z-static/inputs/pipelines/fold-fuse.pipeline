@@ -1,0 +1,1 @@
+builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,{BUFFERIZE})

@@ -1,0 +1,140 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add",
+  "size": "ROWS2048_COLS3072",
+  "endpoint": {
+    "kernel": "k2_transpose_add",
+    "pipeline": "anchoring/pipelines/tile-fuse.pipeline",
+    "boundary": "after:transform-interpreter:tile_add"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse",
+    "transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir}",
+    "transform-interpreter{entry-point=tile_add}"
+  ],
+  "llvm_pipeline": "secondary",
+  "llvm_pipeline_config": {
+    "name": "O3",
+    "opt_passes": "default<O3>",
+    "llc_flags": [
+      "-O3"
+    ],
+    "remarks_filter": "loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm",
+    "why": "Realistic optimization. LoopInterchange is off by default at the pin (PassBuilderPipelines.cpp:211), so loops are not reordered; vectorization and unrolling may change access batching -- recorded via remarks."
+  },
+  "invocations": {
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add})",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-c.mlir",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=default<O3>",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/kernel.ll",
+        "-S",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/opt.ll",
+        "-pass-remarks-output=variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/remarks.yaml",
+        "-pass-remarks-filter=loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O3",
+        "-filetype=obj",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/opt.ll",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/kernel.o",
+        "-o",
+        "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/prefix.mlir": "c0da58536bc113232590479d19b9434e22aadaee1c49642e97ad11a245aa05d9",
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-a.mlir": "a7b35e656b6f4f1a8811af36e67fad5bac26c871cadf79cef131eb40386a83e1",
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-b.mlir": "0791d8a7dbc5ab38a84f1b94856619060a50ab85a743ceeb4a596a02e5fcb380",
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/stage-c.mlir": "06edbc75eebfd84cd5c51d9db122c39716557c1e14fa74e807ddc3d2e2054914",
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/kernel.ll": "cc447706d91d151d9de5647f2cd28cc26e224d4a9b899762d5d8f28a0c8fe523",
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/opt.ll": "82982fff1299e4b5a0ff1288cf8688d97045753e8de2828e0d10284c36eebb86",
+    "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/kernel.o": "76ffc298284c3fcb1f6bef2a91d534b8746865e3b16c1f87db4674f53c63ae61"
+  },
+  "dylib": "variants/ROWS2048_COLS3072/k2_transpose_add.tile-fuse.after-transform-interpreter-tile_add/secondary/kernel.dylib",
+  "dylib_sha256": "fa655569e9c43c31b8a865322d2465ec379595d2378b05ce1003e268b7e9ec66",
+  "signature": {
+    "function": "transpose_elementwise",
+    "symbol": "_mlir_ciface_transpose_elementwise",
+    "family": "transpose_add",
+    "args": [
+      "3072x2048",
+      "2048x3072",
+      "2048x3072"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

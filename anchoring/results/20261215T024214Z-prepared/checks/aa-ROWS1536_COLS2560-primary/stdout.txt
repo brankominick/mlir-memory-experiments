@@ -1,0 +1,2 @@
+aa.a: bit-exact
+aa.b: bit-exact

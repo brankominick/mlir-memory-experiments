@@ -1,0 +1,9 @@
+anchor-bench-manifest 1
+# k1_matmul_transposed at M64_N96_K65536, LLVM pipeline secondary; written by measure.py prepare
+seed 20261004
+variant k1_matmul_transposed.pack.before-linalg-block-pack-matmul variants/M64_N96_K65536/k1_matmul_transposed.pack.before-linalg-block-pack-matmul/secondary/kernel.dylib a1177fc52e8fafc4c773565c09d1b80033cc1d99802f0b822411fb6234127f2f _mlir_ciface_matmul_transposed ret=none out=2 args=65536x64,65536x96,64x96 family=matmul_t
+variant k1_matmul_transposed.pack.end variants/M64_N96_K65536/k1_matmul_transposed.pack.end/secondary/kernel.dylib 90380b738d7b312b4467f966fddd2b7959007a4b4e484d44ad9f1a282cdefe1f _mlir_ciface_matmul_transposed ret=none out=2 args=65536x64,65536x96,64x96 family=matmul_t
+variant k1_matmul_transposed.tile.before-transform-interpreter-tile_matmul variants/M64_N96_K65536/k1_matmul_transposed.tile.before-transform-interpreter-tile_matmul/secondary/kernel.dylib a1177fc52e8fafc4c773565c09d1b80033cc1d99802f0b822411fb6234127f2f _mlir_ciface_matmul_transposed ret=none out=2 args=65536x64,65536x96,64x96 family=matmul_t
+variant k1_matmul_transposed.tile.after-transform-interpreter-tile_matmul variants/M64_N96_K65536/k1_matmul_transposed.tile.after-transform-interpreter-tile_matmul/secondary/kernel.dylib 0cf9072baf4a00bf66021b30cd834bcd69983561dc30cf696fc52b643552b2fc _mlir_ciface_matmul_transposed ret=none out=2 args=65536x64,65536x96,64x96 family=matmul_t
+variant matmul_plain.baseline.end variants/M64_N96_K65536/matmul_plain.baseline.end/secondary/kernel.dylib 81ee0bddb79c13c28422095d70739f844b80fa2316bf8e8eba4dc6ad8024435d _mlir_ciface_matmul_plain ret=none out=2 args=64x65536,65536x96,64x96 family=matmul_plain
+variant k1_matmul_transposed.baseline.end variants/M64_N96_K65536/k1_matmul_transposed.baseline.end/secondary/kernel.dylib a1177fc52e8fafc4c773565c09d1b80033cc1d99802f0b822411fb6234127f2f _mlir_ciface_matmul_transposed ret=none out=2 args=65536x64,65536x96,64x96 family=matmul_t

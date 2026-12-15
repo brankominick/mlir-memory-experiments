@@ -1,0 +1,5 @@
+anchor-bench-manifest 1
+# aa at M64_N96_K1024, LLVM pipeline primary; written by measure.py prepare
+seed 20261004
+variant aa.a aa/M64_N96_K1024/primary/a/kernel.dylib f0c9e8eb464ae6005aeabd104c99110a6773ad3e7f5b7f1748c956da93797074 _mlir_ciface_matmul_plain ret=none out=2 args=64x1024,1024x96,64x96 family=matmul_plain
+variant aa.b aa/M64_N96_K1024/primary/b/kernel.dylib f0c9e8eb464ae6005aeabd104c99110a6773ad3e7f5b7f1748c956da93797074 _mlir_ciface_matmul_plain ret=none out=2 args=64x1024,1024x96,64x96 family=matmul_plain

@@ -1,0 +1,588 @@
+{
+  "schema": "anchoring.static/v1",
+  "timestamp_utc": "20261215T024214Z",
+  "layout": "identity",
+  "probe_pipeline": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "follow_slice_chain": true,
+  "rendered_pipelines": {
+    "baseline": "builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+    "fuse-tile": "builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=fuse_transpose},transform-interpreter{entry-point=tile_add},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+    "tile-fuse": "builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+    "fold-fuse": "builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+    "pack": "builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},linalg-block-pack-matmul{block-factors=16,24,32},transform-interpreter{entry-point=lower_packs},transform-interpreter{entry-point=lower_unpacks},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+    "tile": "builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})"
+  },
+  "inputs": {
+    "templates": {
+      "k1_matmul_transposed": {
+        "source": "anchoring/kernels/k1_matmul_transposed.mlir.in",
+        "sha256": "1582fa7a688862ad47be8855083e5f55b9c4d6f7b7e27e97a3236255a0ab5ac4"
+      },
+      "k2_transpose_add": {
+        "source": "anchoring/kernels/k2_transpose_add.mlir.in",
+        "sha256": "41c681ebeeedeb1e28b73b8662b872420081a1bfe3d6598db9de11a30e2a3ff3"
+      },
+      "k3_elemwise_chain": {
+        "source": "anchoring/kernels/k3_elemwise_chain.mlir.in",
+        "sha256": "ce4f4e6d40a2807dfdfb0809808bb46d065349a38d0a293d43945e609c60e751"
+      },
+      "matmul_plain": {
+        "source": "anchoring/kernels/matmul_plain.mlir.in",
+        "sha256": "afeccb715c4b9f51f05dab84e6125c005a24c3cfcf10c1b783b52b8dbeff6be6"
+      }
+    },
+    "kernels": {
+      "inputs/kernels/k1_matmul_transposed.M64_N96_K128.mlir": "e756a61f55b68bc9572fbe5e1dea1d3c2282835deb7cfa677acadabd20b294b3",
+      "inputs/kernels/k1_matmul_transposed.M64_N96_K1024.mlir": "d8375a2234b54952faec810990792eb5a916d032a082494a869f5aa446793051",
+      "inputs/kernels/k1_matmul_transposed.M64_N96_K8192.mlir": "9e70a67b51f67d87c0dbf5bcbd75e99828809583b9da60f8b368e2b23f10df4c",
+      "inputs/kernels/k1_matmul_transposed.M64_N96_K65536.mlir": "a664badb841a0cc11a6917ac75aad173336440fe74a05b6ff3f739cf31e53bfe",
+      "inputs/kernels/k2_transpose_add.ROWS64_COLS96.mlir": "cf69491a0e50f1cd85785755563c3f173ed1e9f99866c1b7086656693ba07d1f",
+      "inputs/kernels/k2_transpose_add.ROWS512_COLS768.mlir": "aeabe61f8385294b3136d5fa872a782b34e26775baa1d6048321ac0dd2874bdc",
+      "inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir": "8b6d30d5b78a561ebe542ad273f5464013730d14d87d28252a5a63dc451a1021",
+      "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir": "0b1ec460a0cae5893861eedb2b9fedd4e00062202134fca335b631c473b19680",
+      "inputs/kernels/k3_elemwise_chain.ROWS48_COLS80.mlir": "a1285d9e3ab36452d4b094a47ed88d9ec3960fb68a3a2ed55e6d67407278e85e",
+      "inputs/kernels/k3_elemwise_chain.ROWS384_COLS640.mlir": "bf490502872df84764cb17442e96cd65e875413a0191f2a215fb1d68a51a95dc",
+      "inputs/kernels/k3_elemwise_chain.ROWS1536_COLS2560.mlir": "7c46aaea9555f75e2fb4f39a03242df3a587ab1b88bcdf42b13aa2390b95d1ec",
+      "inputs/kernels/k3_elemwise_chain.ROWS3072_COLS5120.mlir": "51ad148251489db6b02613bf33d1383489180a7df6bbb8b89f383fa4a38b7553",
+      "inputs/kernels/matmul_plain.M64_N96_K128.mlir": "ac186c97800a204e39a4e2a162af5f5e47d98dadd87aa03835450eaf63019162",
+      "inputs/kernels/matmul_plain.M64_N96_K1024.mlir": "774108b84f86dd47e93aa3d2a97778dc05f2f7b9918f7b26ca6db6f34d805eb5",
+      "inputs/kernels/matmul_plain.M64_N96_K8192.mlir": "46fa0840f57d4c0d22a551b265091b511c26de8ae8f30af9c2002ecf4d28dc67",
+      "inputs/kernels/matmul_plain.M64_N96_K65536.mlir": "7b8f76d7ab7bb37ffab15b8481b2fc7f06343641c76540ff191c615612bfe697"
+    },
+    "pipelines": {
+      "inputs/pipelines/baseline.pipeline": {
+        "source": "anchoring/pipelines/baseline.pipeline",
+        "sha256": "08164dcf870bcde5cbe2fad5e9d4d6d5e868d91ee456c472af684a00b57cde78"
+      },
+      "inputs/pipelines/fuse-tile.pipeline": {
+        "source": "anchoring/pipelines/fuse-tile.pipeline",
+        "sha256": "fdefd36462748970bcbe31f47e7463f6ea3d849590a82e618d3cdcd9141cbf90"
+      },
+      "inputs/pipelines/tile-fuse.pipeline": {
+        "source": "anchoring/pipelines/tile-fuse.pipeline",
+        "sha256": "49d8b5cf0cc482cda0c2e3aead7c291feba33ec28895cc3a5b9679b978432484"
+      },
+      "inputs/pipelines/fold-fuse.pipeline": {
+        "source": "attribution/pipelines/fold-fuse.pipeline",
+        "sha256": "bc1b01ca85b1fb0afbed5965c0f4cc711ec100b9b335e264fa6dc7ccf141e83b"
+      },
+      "inputs/pipelines/pack.pipeline": {
+        "source": "attribution/pipelines/pack.pipeline",
+        "sha256": "e197b50e3a32f3ffddf72650868c9e96765c1d597f976b537250f9b5c39ec473"
+      },
+      "inputs/pipelines/tile.pipeline": {
+        "source": "attribution/pipelines/tile.pipeline",
+        "sha256": "84ec25ec021e40f39c56afd6b1f2f7f8a2ba5cd125ccf09d26cb57644445e466"
+      }
+    },
+    "libraries": {
+      "inputs/libraries/anchoring.mlir": {
+        "source": "anchoring/transforms/library.mlir",
+        "sha256": "f7251b2435b944c9f66f92f86a046b7497bf0fafa3a2e7e0c2874b03353f6651"
+      },
+      "inputs/libraries/attribution.mlir": {
+        "source": "attribution/transforms/library.mlir",
+        "sha256": "1b20e858ce48e9f1d93c2c362ee3e7552fa537ad0a71593fc9176907517164a3"
+      }
+    },
+    "corpus": {
+      "source": "anchoring/corpus.json",
+      "sha256": "84717b29f023c886efd86ba1783dcc409034898e70f68f7af16017432afbcde4"
+    },
+    "kernels_json": {
+      "source": "anchoring/config/kernels.json",
+      "sha256": "18a2235611853c6d9a6264f54075e046f876d0386f63b7d40f2bae802941b47a"
+    },
+    "options_yaml": {
+      "source": "deps/mlir-memattr/pipeline/options.yaml",
+      "sha256": "61c5526017a9ad68d8a64a3bd4b55e445663f7c44ed5170f6d9286b28c4de776"
+    }
+  },
+  "registration": {
+    "source": "anchoring/registration/REGISTRATION.md",
+    "sha256": "38e2fdac3eefc944b1b34f6ae62524f5152020861928bf0c10e7dae49307bd06"
+  },
+  "repos": {
+    "mlir-memory-experiments": {
+      "commit": "0c593f254a5ce0fdaf80ba8dfdd56eb8ece2f829",
+      "tag": null,
+      "dirty": false
+    },
+    "mlir-memattr": {
+      "commit": "ffe1f39230fd0d6a78e0aeee8d2dbd0979fd0d74",
+      "tag": null,
+      "dirty": false
+    },
+    "hw-counters": {
+      "commit": "3c9cfd9b0c19731d5a345917401daf2d4ad205d0",
+      "tag": null,
+      "dirty": false
+    }
+  },
+  "harness": {
+    "signal_rule.py": {
+      "source": "anchoring/harness/signal_rule.py",
+      "sha256": "4c799b490eb3474a6c8e72cfc959357e8c580edd1471be759675f9709d18fc5a"
+    }
+  },
+  "tools": {
+    "attrib-opt": {
+      "path": "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+      "sha256": "70723cc1ef71171c00ff834628ab1a21eee53c2e7934559ed78e392c8f75977f"
+    }
+  },
+  "invocations": {
+    "attrib/k1_matmul_transposed.pack.M64_N96_K128": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K128.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},linalg-block-pack-matmul{block-factors=16,24,32},transform-interpreter{entry-point=lower_packs},transform-interpreter{entry-point=lower_unpacks},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.pack.M64_N96_K128/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.pack.M64_N96_K128/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.pack.M64_N96_K1024": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K1024.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},linalg-block-pack-matmul{block-factors=16,24,32},transform-interpreter{entry-point=lower_packs},transform-interpreter{entry-point=lower_unpacks},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.pack.M64_N96_K1024/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.pack.M64_N96_K1024/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.pack.M64_N96_K8192": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K8192.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},linalg-block-pack-matmul{block-factors=16,24,32},transform-interpreter{entry-point=lower_packs},transform-interpreter{entry-point=lower_unpacks},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.pack.M64_N96_K8192/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.pack.M64_N96_K8192/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.pack.M64_N96_K65536": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K65536.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},linalg-block-pack-matmul{block-factors=16,24,32},transform-interpreter{entry-point=lower_packs},transform-interpreter{entry-point=lower_unpacks},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.pack.M64_N96_K65536/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.pack.M64_N96_K65536/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.tile.M64_N96_K128": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K128.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.tile.M64_N96_K128/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.tile.M64_N96_K128/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.tile.M64_N96_K1024": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K1024.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.tile.M64_N96_K1024/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.tile.M64_N96_K1024/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.tile.M64_N96_K8192": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K8192.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.tile.M64_N96_K8192/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.tile.M64_N96_K8192/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.tile.M64_N96_K65536": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K65536.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/attribution.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.tile.M64_N96_K65536/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.tile.M64_N96_K65536/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/matmul_plain.baseline.M64_N96_K128": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/matmul_plain.M64_N96_K128.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/matmul_plain.baseline.M64_N96_K128/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/matmul_plain.baseline.M64_N96_K128/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/matmul_plain.baseline.M64_N96_K1024": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/matmul_plain.M64_N96_K1024.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/matmul_plain.baseline.M64_N96_K1024/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/matmul_plain.baseline.M64_N96_K1024/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/matmul_plain.baseline.M64_N96_K8192": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/matmul_plain.M64_N96_K8192.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/matmul_plain.baseline.M64_N96_K8192/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/matmul_plain.baseline.M64_N96_K8192/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/matmul_plain.baseline.M64_N96_K65536": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/matmul_plain.M64_N96_K65536.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/matmul_plain.baseline.M64_N96_K65536/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/matmul_plain.baseline.M64_N96_K65536/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.baseline.M64_N96_K128": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K128.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.baseline.M64_N96_K128/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.baseline.M64_N96_K128/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.baseline.M64_N96_K1024": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K1024.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.baseline.M64_N96_K1024/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.baseline.M64_N96_K1024/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.baseline.M64_N96_K8192": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K8192.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.baseline.M64_N96_K8192/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.baseline.M64_N96_K8192/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k1_matmul_transposed.baseline.M64_N96_K65536": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k1_matmul_transposed.M64_N96_K65536.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k1_matmul_transposed.baseline.M64_N96_K65536/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k1_matmul_transposed.baseline.M64_N96_K65536/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fold-fuse.ROWS64_COLS96": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS64_COLS96.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fold-fuse.ROWS64_COLS96/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fold-fuse.ROWS64_COLS96/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fold-fuse.ROWS512_COLS768": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS512_COLS768.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fold-fuse.ROWS512_COLS768/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fold-fuse.ROWS512_COLS768/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fold-fuse.ROWS2048_COLS3072": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fold-fuse.ROWS2048_COLS3072/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fold-fuse.ROWS2048_COLS3072/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fold-fuse.ROWS4096_COLS6144": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fold-fuse.ROWS4096_COLS6144/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fold-fuse.ROWS4096_COLS6144/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k3_elemwise_chain.fold-fuse.ROWS48_COLS80": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k3_elemwise_chain.ROWS48_COLS80.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k3_elemwise_chain.fold-fuse.ROWS48_COLS80/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k3_elemwise_chain.fold-fuse.ROWS48_COLS80/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k3_elemwise_chain.fold-fuse.ROWS384_COLS640": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k3_elemwise_chain.ROWS384_COLS640.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k3_elemwise_chain.fold-fuse.ROWS384_COLS640/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k3_elemwise_chain.fold-fuse.ROWS384_COLS640/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k3_elemwise_chain.fold-fuse.ROWS1536_COLS2560": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k3_elemwise_chain.ROWS1536_COLS2560.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k3_elemwise_chain.fold-fuse.ROWS1536_COLS2560/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k3_elemwise_chain.fold-fuse.ROWS1536_COLS2560/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k3_elemwise_chain.fold-fuse.ROWS3072_COLS5120": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k3_elemwise_chain.ROWS3072_COLS5120.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,linalg-fold-into-elementwise,linalg-fuse-elementwise-ops,canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k3_elemwise_chain.fold-fuse.ROWS3072_COLS5120/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k3_elemwise_chain.fold-fuse.ROWS3072_COLS5120/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.tile-fuse.ROWS64_COLS96": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS64_COLS96.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.tile-fuse.ROWS64_COLS96/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.tile-fuse.ROWS64_COLS96/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.tile-fuse.ROWS512_COLS768": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS512_COLS768.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.tile-fuse.ROWS512_COLS768/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.tile-fuse.ROWS512_COLS768/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.tile-fuse.ROWS2048_COLS3072": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.tile-fuse.ROWS2048_COLS3072/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.tile-fuse.ROWS2048_COLS3072/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.tile-fuse.ROWS4096_COLS6144": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=tile_add},transform-interpreter{entry-point=fuse_transpose},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.tile-fuse.ROWS4096_COLS6144/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.tile-fuse.ROWS4096_COLS6144/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fuse-tile.ROWS64_COLS96": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS64_COLS96.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=fuse_transpose},transform-interpreter{entry-point=tile_add},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fuse-tile.ROWS64_COLS96/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fuse-tile.ROWS64_COLS96/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fuse-tile.ROWS512_COLS768": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS512_COLS768.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=fuse_transpose},transform-interpreter{entry-point=tile_add},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fuse-tile.ROWS512_COLS768/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fuse-tile.ROWS512_COLS768/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fuse-tile.ROWS2048_COLS3072": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS2048_COLS3072.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=fuse_transpose},transform-interpreter{entry-point=tile_add},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fuse-tile.ROWS2048_COLS3072/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fuse-tile.ROWS2048_COLS3072/output.mlir"
+      ],
+      "exit_code": 0
+    },
+    "attrib/k2_transpose_add.fuse-tile.ROWS4096_COLS6144": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/kernels/k2_transpose_add.ROWS4096_COLS6144.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/libraries/anchoring.mlir},transform-interpreter{entry-point=fuse_transpose},transform-interpreter{entry-point=tile_add},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-out=attrib/k2_transpose_add.fuse-tile.ROWS4096_COLS6144/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/k2_transpose_add.fuse-tile.ROWS4096_COLS6144/output.mlir"
+      ],
+      "exit_code": 0
+    }
+  },
+  "failed_invocations": [],
+  "signal_rule_mismatches": 0,
+  "ordering_mismatches": 4,
+  "working_directory": "the run directory; paths in argv are relative to it"
+}

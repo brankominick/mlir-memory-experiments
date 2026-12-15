@@ -1,0 +1,138 @@
+{
+  "schema": "anchoring.variant/v1",
+  "variant": "matmul_plain.baseline.end",
+  "size": "M64_N96_K128",
+  "endpoint": {
+    "kernel": "matmul_plain",
+    "pipeline": "anchoring/pipelines/baseline.pipeline",
+    "boundary": "end"
+  },
+  "layout": "identity",
+  "bufferize": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "prefix_passes": [
+    "canonicalize",
+    "cse"
+  ],
+  "llvm_pipeline": "secondary",
+  "llvm_pipeline_config": {
+    "name": "O3",
+    "opt_passes": "default<O3>",
+    "llc_flags": [
+      "-O3"
+    ],
+    "remarks_filter": "loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm",
+    "why": "Realistic optimization. LoopInterchange is off by default at the pin (PassBuilderPipelines.cpp:211), so loops are not reordered; vectorization and unrolling may change access batching -- recorded via remarks."
+  },
+  "invocations": {
+    "variants/M64_N96_K128/matmul_plain.baseline.end:prefix": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/kernels/matmul_plain.M64_N96_K128.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse)",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/prefix.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end:stage-a": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/prefix.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map},canonicalize,symbol-privatize,drop-equivalent-buffer-results)",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/stage-a.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end:stage-b": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/stage-a.mlir",
+        "--pass-pipeline=builtin.module(buffer-deallocation-pipeline)",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/stage-b.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end:stage-c": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/stage-b.mlir",
+        "--pass-pipeline=builtin.module(convert-linalg-to-loops,scf-forall-to-for,expand-strided-metadata,lower-affine,convert-scf-to-cf,finalize-memref-to-llvm,convert-arith-to-llvm,func.func(llvm-request-c-wrappers),convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts)",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/stage-c.mlir"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end:translate": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-translate",
+        "--mlir-to-llvmir",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/stage-c.mlir",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/kernel.ll"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end/secondary:opt": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/opt",
+        "-passes=default<O3>",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/kernel.ll",
+        "-S",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/opt.ll",
+        "-pass-remarks-output=variants/M64_N96_K128/matmul_plain.baseline.end/secondary/remarks.yaml",
+        "-pass-remarks-filter=loop-vectorize|slp-vectorizer|loop-unroll|loop-idiom|licm"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end/secondary:llc": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/llc",
+        "-O3",
+        "-filetype=obj",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/opt.ll",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/kernel.o"
+      ],
+      "exit_code": 0
+    },
+    "variants/M64_N96_K128/matmul_plain.baseline.end/secondary:clang": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-shared",
+        "-isysroot",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+        "-Wl,-install_name,@rpath/kernel.dylib",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/kernel.o",
+        "-o",
+        "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/kernel.dylib"
+      ],
+      "exit_code": 0
+    }
+  },
+  "files": {
+    "variants/M64_N96_K128/matmul_plain.baseline.end/prefix.mlir": "1ac90dae75d2e0fd7f998c94bd373ee41804e6943ad6b2daa2e8c47d4c097ae0",
+    "variants/M64_N96_K128/matmul_plain.baseline.end/stage-a.mlir": "11fa3ec49a1d8bc9f6dd599c689ed2f83d95dde1716c76f3b09490705445be59",
+    "variants/M64_N96_K128/matmul_plain.baseline.end/stage-b.mlir": "11fa3ec49a1d8bc9f6dd599c689ed2f83d95dde1716c76f3b09490705445be59",
+    "variants/M64_N96_K128/matmul_plain.baseline.end/stage-c.mlir": "5d1f7f07b1e6df0db040b70820f9295651ff7dc2689bbfd7353877f44a6ee8e7",
+    "variants/M64_N96_K128/matmul_plain.baseline.end/kernel.ll": "55e23dc0dee1fe5dc163b5cabb94cd26581b039a19f9289c708604473f9d5d0e",
+    "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/opt.ll": "c73e6176d64f2aafae4cb29e42661dd2c25e692124dfac8b83377aa2a692786b",
+    "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/kernel.o": "31bb9ff8eb8a9572bd39dbe1617dd9ec6470cdf0cce40fd8ebe0a759ffc07335"
+  },
+  "dylib": "variants/M64_N96_K128/matmul_plain.baseline.end/secondary/kernel.dylib",
+  "dylib_sha256": "52a82bed1afcd3138a5cf0c4803293858720aadbce8265ab83202588b320d0c7",
+  "signature": {
+    "function": "matmul_plain",
+    "symbol": "_mlir_ciface_matmul_plain",
+    "family": "matmul_plain",
+    "args": [
+      "64x128",
+      "128x96",
+      "64x96"
+    ],
+    "ret": "none",
+    "out": 2
+  }
+}

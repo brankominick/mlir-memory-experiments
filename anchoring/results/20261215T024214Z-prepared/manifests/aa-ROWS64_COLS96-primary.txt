@@ -1,0 +1,5 @@
+anchor-bench-manifest 1
+# aa at ROWS64_COLS96, LLVM pipeline primary; written by measure.py prepare
+seed 20261004
+variant aa.a aa/ROWS64_COLS96/primary/a/kernel.dylib 7e1e2973bec0e752c556a9e6d907a4c363a63891fa111b25859ec56a5c554c0c _mlir_ciface_transpose_elementwise ret=none out=2 args=96x64,64x96,64x96 family=transpose_add
+variant aa.b aa/ROWS64_COLS96/primary/b/kernel.dylib 7e1e2973bec0e752c556a9e6d907a4c363a63891fa111b25859ec56a5c554c0c _mlir_ciface_transpose_elementwise ret=none out=2 args=96x64,64x96,64x96 family=transpose_add

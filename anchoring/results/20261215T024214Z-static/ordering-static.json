@@ -1,0 +1,267 @@
+{
+  "schema": "anchoring.static/v1#ordering-static",
+  "steps": [
+    {
+      "step": "tile-fuse:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS64_COLS96",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "tile-fuse:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS512_COLS768",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "tile-fuse:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS2048_COLS3072",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "tile-fuse:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS4096_COLS6144",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "tile-fuse:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS64_COLS96",
+      "registered": [
+        "0",
+        "-",
+        "-"
+      ],
+      "computed": [
+        "+",
+        "0",
+        "+"
+      ],
+      "match": false
+    },
+    {
+      "step": "tile-fuse:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS512_COLS768",
+      "registered": [
+        "0",
+        "-",
+        "-"
+      ],
+      "computed": [
+        "+",
+        "0",
+        "+"
+      ],
+      "match": false
+    },
+    {
+      "step": "tile-fuse:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS2048_COLS3072",
+      "registered": [
+        "0",
+        "-",
+        "-"
+      ],
+      "computed": [
+        "+",
+        "0",
+        "+"
+      ],
+      "match": false
+    },
+    {
+      "step": "tile-fuse:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS4096_COLS6144",
+      "registered": [
+        "0",
+        "-",
+        "-"
+      ],
+      "computed": [
+        "+",
+        "0",
+        "+"
+      ],
+      "match": false
+    },
+    {
+      "step": "fuse-tile:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS64_COLS96",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS512_COLS768",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS2048_COLS3072",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:fuse_transpose",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS4096_COLS6144",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS64_COLS96",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS512_COLS768",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS2048_COLS3072",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    },
+    {
+      "step": "fuse-tile:tile_add",
+      "kernel": "k2_transpose_add",
+      "size": "ROWS4096_COLS6144",
+      "registered": [
+        "0",
+        "0",
+        "0"
+      ],
+      "computed": [
+        "0",
+        "0",
+        "0"
+      ],
+      "match": true
+    }
+  ],
+  "mismatches": [
+    "tile-fuse:fuse_transpose ROWS64_COLS96: computed ['+', '0', '+'], registered ['0', '-', '-']",
+    "tile-fuse:fuse_transpose ROWS512_COLS768: computed ['+', '0', '+'], registered ['0', '-', '-']",
+    "tile-fuse:fuse_transpose ROWS2048_COLS3072: computed ['+', '0', '+'], registered ['0', '-', '-']",
+    "tile-fuse:fuse_transpose ROWS4096_COLS6144: computed ['+', '0', '+'], registered ['0', '-', '-']"
+  ]
+}

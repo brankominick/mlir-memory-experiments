@@ -1,0 +1,6 @@
+k1_matmul_transposed.pack.before-linalg-block-pack-matmul: bit-exact
+k1_matmul_transposed.pack.end: bit-exact
+k1_matmul_transposed.tile.before-transform-interpreter-tile_matmul: bit-exact
+k1_matmul_transposed.tile.after-transform-interpreter-tile_matmul: bit-exact
+matmul_plain.baseline.end: bit-exact
+k1_matmul_transposed.baseline.end: bit-exact

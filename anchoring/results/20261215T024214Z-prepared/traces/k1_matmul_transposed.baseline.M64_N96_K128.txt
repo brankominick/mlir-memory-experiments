@@ -1,0 +1,72 @@
+// -----// IR Dump Before Canonicalizer (canonicalize) ('builtin.module' operation) //----- //
+#map = affine_map<(d0, d1, d2) -> (d2, d0)>
+#map1 = affine_map<(d0, d1, d2) -> (d2, d1)>
+#map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
+module {
+  func.func @matmul_transposed(%arg0: tensor<128x64xf32>, %arg1: tensor<128x96xf32>, %arg2: tensor<64x96xf32>) -> tensor<64x96xf32> {
+    %0 = linalg.matmul indexing_maps = [#map, #map1, #map2] {operand_tags = ["lhs_At_128x64", "rhs_B_128x96", "out_C_64x96"]} ins(%arg0, %arg1 : tensor<128x64xf32>, tensor<128x96xf32>) outs(%arg2 : tensor<64x96xf32>) -> tensor<64x96xf32>
+    return %0 : tensor<64x96xf32>
+  }
+}
+
+
+// -----// IR Dump After Canonicalizer (canonicalize) ('builtin.module' operation) //----- //
+#map = affine_map<(d0, d1, d2) -> (d2, d0)>
+#map1 = affine_map<(d0, d1, d2) -> (d2, d1)>
+#map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
+module {
+  func.func @matmul_transposed(%arg0: tensor<128x64xf32>, %arg1: tensor<128x96xf32>, %arg2: tensor<64x96xf32>) -> tensor<64x96xf32> {
+    %0 = linalg.matmul indexing_maps = [#map, #map1, #map2] {operand_tags = ["lhs_At_128x64", "rhs_B_128x96", "out_C_64x96"]} ins(%arg0, %arg1 : tensor<128x64xf32>, tensor<128x96xf32>) outs(%arg2 : tensor<64x96xf32>) -> tensor<64x96xf32>
+    return %0 : tensor<64x96xf32>
+  }
+}
+
+
+// -----// IR Dump Before CSE (cse) ('builtin.module' operation) //----- //
+#map = affine_map<(d0, d1, d2) -> (d2, d0)>
+#map1 = affine_map<(d0, d1, d2) -> (d2, d1)>
+#map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
+module {
+  func.func @matmul_transposed(%arg0: tensor<128x64xf32>, %arg1: tensor<128x96xf32>, %arg2: tensor<64x96xf32>) -> tensor<64x96xf32> {
+    %0 = linalg.matmul indexing_maps = [#map, #map1, #map2] {operand_tags = ["lhs_At_128x64", "rhs_B_128x96", "out_C_64x96"]} ins(%arg0, %arg1 : tensor<128x64xf32>, tensor<128x96xf32>) outs(%arg2 : tensor<64x96xf32>) -> tensor<64x96xf32>
+    return %0 : tensor<64x96xf32>
+  }
+}
+
+
+// -----// IR Dump After CSE (cse) ('builtin.module' operation) //----- //
+#map = affine_map<(d0, d1, d2) -> (d2, d0)>
+#map1 = affine_map<(d0, d1, d2) -> (d2, d1)>
+#map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
+module {
+  func.func @matmul_transposed(%arg0: tensor<128x64xf32>, %arg1: tensor<128x96xf32>, %arg2: tensor<64x96xf32>) -> tensor<64x96xf32> {
+    %0 = linalg.matmul indexing_maps = [#map, #map1, #map2] {operand_tags = ["lhs_At_128x64", "rhs_B_128x96", "out_C_64x96"]} ins(%arg0, %arg1 : tensor<128x64xf32>, tensor<128x96xf32>) outs(%arg2 : tensor<64x96xf32>) -> tensor<64x96xf32>
+    return %0 : tensor<64x96xf32>
+  }
+}
+
+
+// -----// IR Dump Before OneShotBufferizePass (one-shot-bufferize) ('builtin.module' operation) //----- //
+#map = affine_map<(d0, d1, d2) -> (d2, d0)>
+#map1 = affine_map<(d0, d1, d2) -> (d2, d1)>
+#map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
+module {
+  func.func @matmul_transposed(%arg0: tensor<128x64xf32>, %arg1: tensor<128x96xf32>, %arg2: tensor<64x96xf32>) -> tensor<64x96xf32> {
+    %0 = linalg.matmul indexing_maps = [#map, #map1, #map2] {operand_tags = ["lhs_At_128x64", "rhs_B_128x96", "out_C_64x96"]} ins(%arg0, %arg1 : tensor<128x64xf32>, tensor<128x96xf32>) outs(%arg2 : tensor<64x96xf32>) -> tensor<64x96xf32>
+    return %0 : tensor<64x96xf32>
+  }
+}
+
+
+// -----// IR Dump After OneShotBufferizePass (one-shot-bufferize) ('builtin.module' operation) //----- //
+#map = affine_map<(d0, d1, d2) -> (d2, d0)>
+#map1 = affine_map<(d0, d1, d2) -> (d2, d1)>
+#map2 = affine_map<(d0, d1, d2) -> (d0, d1)>
+module {
+  func.func @matmul_transposed(%arg0: memref<128x64xf32>, %arg1: memref<128x96xf32>, %arg2: memref<64x96xf32>) -> memref<64x96xf32> {
+    linalg.matmul indexing_maps = [#map, #map1, #map2] {operand_tags = ["lhs_At_128x64", "rhs_B_128x96", "out_C_64x96"]} ins(%arg0, %arg1 : memref<128x64xf32>, memref<128x96xf32>) outs(%arg2 : memref<64x96xf32>)
+    return %arg2 : memref<64x96xf32>
+  }
+}
+
+
