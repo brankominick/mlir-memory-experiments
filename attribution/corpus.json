@@ -1,0 +1,60 @@
+{
+  "_comment": "Registered (kernel, pipeline) combinations. run.py writes into results/ only for these, and only once REGISTRATION.md has a prediction in every required cell. Passes listed under 'registered' are the transformation steps whose deltas are predicted; all other boundaries in the pipeline are recorded as exploratory. Pass keys: the pass argument, or 'transform-interpreter:<entry-point>' for split Transform steps.",
+  "layout": "identity",
+  "combos": [
+    {
+      "id": "k1_matmul_transposed-pack",
+      "kernel": "kernels/k1_matmul_transposed.mlir",
+      "pipeline": "pipelines/pack.pipeline",
+      "registered": [
+        "linalg-block-pack-matmul",
+        "transform-interpreter:lower_packs",
+        "transform-interpreter:lower_unpacks"
+      ]
+    },
+    {
+      "id": "k1_matmul_transposed-tile",
+      "kernel": "kernels/k1_matmul_transposed.mlir",
+      "pipeline": "pipelines/tile.pipeline",
+      "registered": [
+        "transform-interpreter:tile_matmul"
+      ]
+    },
+    {
+      "id": "k2_transpose_add-fold-fuse",
+      "kernel": "kernels/k2_transpose_add.mlir",
+      "pipeline": "pipelines/fold-fuse.pipeline",
+      "registered": [
+        "linalg-fold-into-elementwise",
+        "linalg-fuse-elementwise-ops"
+      ]
+    },
+    {
+      "id": "k2_transpose_add-fuse-fold",
+      "kernel": "kernels/k2_transpose_add.mlir",
+      "pipeline": "pipelines/fuse-fold.pipeline",
+      "registered": [
+        "linalg-fuse-elementwise-ops",
+        "linalg-fold-into-elementwise"
+      ]
+    },
+    {
+      "id": "k3_elemwise_chain-fold-fuse",
+      "kernel": "kernels/k3_elemwise_chain.mlir",
+      "pipeline": "pipelines/fold-fuse.pipeline",
+      "registered": [
+        "linalg-fold-into-elementwise",
+        "linalg-fuse-elementwise-ops"
+      ]
+    },
+    {
+      "id": "k3_elemwise_chain-fuse-fold",
+      "kernel": "kernels/k3_elemwise_chain.mlir",
+      "pipeline": "pipelines/fuse-fold.pipeline",
+      "registered": [
+        "linalg-fuse-elementwise-ops",
+        "linalg-fold-into-elementwise"
+      ]
+    }
+  ]
+}

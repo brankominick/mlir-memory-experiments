@@ -1,0 +1,29 @@
+// k3_elemwise_chain template - attribution/kernels/k3_elemwise_chain.mlir with sizes as
+// parameters. Tokens: @ROWS@ @COLS@
+#perm = affine_map<(d0, d1) -> (d1, d0)>
+#id   = affine_map<(d0, d1) -> (d0, d1)>
+
+func.func @elementwise_chain(%A: tensor<@COLS@x@ROWS@xf32> loc("k3.A_@COLS@x@ROWS@"),
+                             %B: tensor<@ROWS@x@COLS@xf32> loc("k3.B_@ROWS@x@COLS@"),
+                             %C: tensor<@ROWS@x@COLS@xf32> loc("k3.C_@ROWS@x@COLS@"),
+                             %D: tensor<@ROWS@x@COLS@xf32> loc("k3.D_@ROWS@x@COLS@"))
+    -> tensor<@ROWS@x@COLS@xf32> {
+  %e = tensor.empty() : tensor<@ROWS@x@COLS@xf32> loc("k3.empty")
+  %t = linalg.generic {indexing_maps = [#perm, #id, #id],
+                       iterator_types = ["parallel", "parallel"]}
+       ins(%A, %B : tensor<@COLS@x@ROWS@xf32>, tensor<@ROWS@x@COLS@xf32>)
+       outs(%e : tensor<@ROWS@x@COLS@xf32>) {
+  ^bb0(%a: f32, %b: f32, %o: f32):
+    %s = arith.addf %a, %b : f32
+    linalg.yield %s : f32
+  } -> tensor<@ROWS@x@COLS@xf32> loc("k3.stage1_add")
+  %r = linalg.generic {indexing_maps = [#id, #id, #id],
+                       iterator_types = ["parallel", "parallel"]}
+       ins(%t, %C : tensor<@ROWS@x@COLS@xf32>, tensor<@ROWS@x@COLS@xf32>)
+       outs(%D : tensor<@ROWS@x@COLS@xf32>) {
+  ^bb0(%x: f32, %c: f32, %o: f32):
+    %m = arith.mulf %x, %c : f32
+    linalg.yield %m : f32
+  } -> tensor<@ROWS@x@COLS@xf32> loc("k3.stage2_mul")
+  return %r : tensor<@ROWS@x@COLS@xf32>
+} loc("elementwise_chain")

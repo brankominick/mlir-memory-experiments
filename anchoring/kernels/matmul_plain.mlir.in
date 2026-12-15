@@ -1,0 +1,16 @@
+// matmul_plain template - attribution/kernels/matmul_plain.mlir with sizes as
+// parameters. Tokens: @M@ @N@ @K@.
+func.func @matmul_plain(%A: tensor<@M@x@K@xf32> loc("lhs_A_@M@x@K@"),
+                        %B: tensor<@K@x@N@xf32> loc("rhs_B_@K@x@N@"),
+                        %C: tensor<@M@x@N@xf32> loc("out_C_@M@x@N@"))
+    -> tensor<@M@x@N@xf32> {
+  %0 = linalg.matmul
+      indexing_maps = [affine_map<(m, n, k) -> (m, k)>,
+                       affine_map<(m, n, k) -> (k, n)>,
+                       affine_map<(m, n, k) -> (m, n)>]
+      ins(%A, %B : tensor<@M@x@K@xf32>, tensor<@K@x@N@xf32>)
+      outs(%C : tensor<@M@x@N@xf32>)
+      {operand_tags = ["lhs_A_@M@x@K@", "rhs_B_@K@x@N@", "out_C_@M@x@N@"]}
+      -> tensor<@M@x@N@xf32> loc("matmul_plain.mm")
+  return %0 : tensor<@M@x@N@xf32>
+} loc("matmul_plain")

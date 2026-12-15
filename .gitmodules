@@ -1,0 +1,6 @@
+[submodule "deps/hw-counters"]
+	path = deps/hw-counters
+	url = https://github.com/brankominick/hw-counters.git
+[submodule "deps/mlir-memattr"]
+	path = deps/mlir-memattr
+	url = https://github.com/brankominick/mlir-memattr.git

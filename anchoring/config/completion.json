@@ -1,0 +1,28 @@
+{
+  "_comment": "THE completion pipeline: every executable variant is prefix_k followed by these stages, unchanged. {BUFFERIZE} is the full-bufferization pass spec from pipeline/optgen.py, identical to the attribution bufferization probe so the executed bufferization matches what the probe measured (check B1). Stages are separate mlir-opt runs so each intermediate is kept and hashed.",
+  "stage_a_bufferize": [
+    "{BUFFERIZE}",
+    "canonicalize",
+    "symbol-privatize",
+    "drop-equivalent-buffer-results"
+  ],
+  "stage_b_dealloc": [
+    "buffer-deallocation-pipeline"
+  ],
+  "stage_c_lower": [
+    "convert-linalg-to-loops",
+    "scf-forall-to-for",
+    "expand-strided-metadata",
+    "lower-affine",
+    "convert-scf-to-cf",
+    "finalize-memref-to-llvm",
+    "convert-arith-to-llvm",
+    "func.func(llvm-request-c-wrappers)",
+    "convert-func-to-llvm",
+    "convert-cf-to-llvm",
+    "reconcile-unrealized-casts"
+  ],
+  "why_symbol_privatize": "drop-equivalent-buffer-results skips public functions (DropEquivalentBufferResults.cpp:92; its documentation does not say so). Without it, a result equivalent to an argument stays returned, and ownership-based deallocation then inserts bufferization.clone of that argument -- a malloc + full copy per call that the bufferization probe never counted, and only in variants whose result aliases an argument (asymmetric across variants). symbol-privatize runs AFTER bufferization, so bufferization decisions are unaffected; MLIR sym_visibility does not become LLVM linkage, so the C wrapper stays exported.",
+  "why_lower_affine_after_expand": "expand-strided-metadata materializes subview offsets as affine.apply; lower-affine must run after it or tiled variants reach mlir-translate with affine ops.",
+  "why_canonicalize_before_drop": "After tiling, the function returns the scf.for RESULT, equivalent to the output argument only through iter_args; drop-equivalent-buffer-results looks through casts, not loops, so the result survived and deallocation cloned the argument at the return. canonicalize folds pass-through iter_args first, so the return becomes the argument. It runs AFTER bufferization, so bufferization decisions are unchanged."
+}

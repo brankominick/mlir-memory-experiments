@@ -1,0 +1,61 @@
+{
+  "_comment": "Kernel templates, their reference family in anchor-bench, the per-pass attribution size (B3 check), and the hardware anchoring sizes.",
+  "kernels": {
+    "k1_matmul_transposed": {
+      "template": "kernels/k1_matmul_transposed.mlir.in",
+      "attribution_kernel": "attribution/kernels/k1_matmul_transposed.mlir",
+      "family": "matmul_t",
+      "symbol": "_mlir_ciface_matmul_transposed",
+      "attribution_size": {"M": 64, "N": 96, "K": 128},
+      "proposed_sizes": [
+        {"M": 64, "N": 96, "K": 128},
+        {"M": 64, "N": 96, "K": 1024},
+        {"M": 64, "N": 96, "K": 8192},
+        {"M": 64, "N": 96, "K": 65536}
+      ],
+      "size_rationale": "K-scaled: the reuse set per m is ~4K cache lines x 128 B = 64 KiB / 512 KiB / 4 MiB / 32 MiB (L1 / L2 / L2 / beyond L2 on a P-core), isolating the innermost trip count the stride argument depends on, at <= 0.4 G MACs."
+    },
+    "matmul_plain": {
+      "template": "kernels/matmul_plain.mlir.in",
+      "attribution_kernel": "attribution/kernels/matmul_plain.mlir",
+      "family": "matmul_plain",
+      "symbol": "_mlir_ciface_matmul_plain",
+      "attribution_size": {"M": 64, "N": 96, "K": 128},
+      "proposed_sizes": [
+        {"M": 64, "N": 96, "K": 128},
+        {"M": 64, "N": 96, "K": 1024},
+        {"M": 64, "N": 96, "K": 8192},
+        {"M": 64, "N": 96, "K": 65536}
+      ],
+      "size_rationale": "Same sizes as k1_matmul_transposed: calibration A/A kernel and contiguous-LHS contrast partner."
+    },
+    "k2_transpose_add": {
+      "template": "kernels/k2_transpose_add.mlir.in",
+      "attribution_kernel": "attribution/kernels/k2_transpose_add.mlir",
+      "family": "transpose_add",
+      "symbol": "_mlir_ciface_transpose_elementwise",
+      "attribution_size": {"ROWS": 64, "COLS": 96},
+      "proposed_sizes": [
+        {"ROWS": 64, "COLS": 96},
+        {"ROWS": 512, "COLS": 768},
+        {"ROWS": 2048, "COLS": 3072},
+        {"ROWS": 4096, "COLS": 6144}
+      ],
+      "size_rationale": "Attribution shape x s, s in {1, 8, 32, 64}: one tensor is 24 KiB / 1.5 MiB / 24 MiB / 96 MiB."
+    },
+    "k3_elemwise_chain": {
+      "template": "kernels/k3_elemwise_chain.mlir.in",
+      "attribution_kernel": "attribution/kernels/k3_elemwise_chain.mlir",
+      "family": "chain",
+      "symbol": "_mlir_ciface_elementwise_chain",
+      "attribution_size": {"ROWS": 48, "COLS": 80},
+      "proposed_sizes": [
+        {"ROWS": 48, "COLS": 80},
+        {"ROWS": 384, "COLS": 640},
+        {"ROWS": 1536, "COLS": 2560},
+        {"ROWS": 3072, "COLS": 5120}
+      ],
+      "size_rationale": "Attribution shape x s, s in {1, 8, 32, 64}: one tensor is 15 KiB / 960 KiB / 15 MiB / 60 MiB."
+    }
+  }
+}
