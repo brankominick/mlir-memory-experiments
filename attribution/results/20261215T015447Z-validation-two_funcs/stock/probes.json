@@ -1,0 +1,27 @@
+{
+  "schema": "attribution.stock-probes/v1",
+  "probe_pipeline": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "parse_error": null,
+  "modules": {
+    "5a65536aa59e4f879364ad69b29e6ce0d7052baf3787ea99790c4aad8b3c0284": {
+      "file": "stock/modules/5a65536aa59e4f879364ad69b29e6ce0d7052baf3787ea99790c4aad8b3c0284.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/5a65536aa59e4f879364ad69b29e6ce0d7052baf3787ea99790c4aad8b3c0284.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stats": {
+        "num-buffer-alloc": 0,
+        "num-tensor-in-place": 8,
+        "num-tensor-out-of-place": 0
+      },
+      "error": null
+    }
+  }
+}

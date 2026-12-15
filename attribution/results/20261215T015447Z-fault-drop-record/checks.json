@@ -1,0 +1,114 @@
+{
+  "schema": "attribution.checks/v1",
+  "run": "20261215T015447Z-fault-drop-record",
+  "kind": "fault",
+  "clean": false,
+  "results": [
+    {
+      "check": "V1",
+      "title": "run integrity: header as requested, every record paired and ok, delta = after - before",
+      "verdict": "PASS",
+      "evidence": [
+        "6 records; header schema attrib.run/v1; probe pipeline as asked; prediction_options {'assumed_layout': 'row-major-identity', 'follow_slice_chain': True}; fault 'drop-record'"
+      ],
+      "failures": [],
+      "control": {
+        "description": "last record's delta.summary.noncontig_volume off by one",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V2",
+      "title": "no record for a pass adaptor",
+      "verdict": "PASS",
+      "evidence": [
+        "6 records, anchored at {'builtin.module': 6}; pipeline does not nest passes below the module"
+      ],
+      "failures": [],
+      "control": {
+        "description": "an adaptor record inserted first",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V3",
+      "title": "one record per pass execution, in order",
+      "verdict": "FAIL",
+      "evidence": [
+        "7 pass executions in stock mlir-opt's IR printing, 6 records"
+      ],
+      "failures": [
+        "seq values [0, 1, 2, 4, 5, 6], expected 0..5 in order",
+        "records and stock pass executions differ at position 3: ('Canonicalizer', 'canonicalize', 'builtin.module', None) vs ('InterpreterPass', 'transform-interpreter', 'builtin.module', None) (6 records, 7 executions)",
+        "records [('canonicalize', 'builtin.module', None), ('cse', 'builtin.module', None), ('transform-preload-library', 'builtin.module', None), ('canonicalize', 'builtin.module', None), ('cse', 'builtin.module', None), ('one-shot-bufferize', 'builtin.module', None)] differ from the hand-derived list [('canonicalize', 'builtin.module', None), ('cse', 'builtin.module', None), ('transform-preload-library', 'builtin.module', None), ('transform-interpreter', 'builtin.module', None), ('canonicalize', 'builtin.module', None), ('cse', 'builtin.module', None), ('one-shot-bufferize', 'builtin.module', None)]"
+      ],
+      "control": {
+        "description": "the middle record removed",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V4",
+      "title": "output IR byte-identical to stock mlir-opt",
+      "verdict": "PASS",
+      "evidence": [
+        "attrib-opt output sha256 48547919e13cd618..., 2148 bytes; stock 48547919e13cd618..."
+      ],
+      "failures": [],
+      "control": {
+        "description": "one comment line appended to the output",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V5",
+      "title": "IR at every boundary byte-identical to stock mlir-opt (probe on a clone)",
+      "verdict": "PASS",
+      "evidence": [
+        "14 boundary dumps compared; traced records equal measured records apart from ['probe_ms']"
+      ],
+      "failures": [],
+      "control": {
+        "description": "one line appended to attrib-opt's module at boundary dump 7",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V6",
+      "title": "probe equals stock One-Shot Bufferize at every boundary",
+      "verdict": "FAIL",
+      "evidence": [],
+      "failures": [
+        "cannot pair snapshots with stock modules: 14 stock dumps for 6 records"
+      ],
+      "control": {
+        "description": "one stock num-tensor-in-place off by one",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V7",
+      "title": "tile_matmul preserves verdicts, coefficients and total weight",
+      "verdict": "N/A",
+      "evidence": [
+        "no transform-interpreter:tile_matmul step in this pipeline"
+      ],
+      "failures": [],
+      "control": {
+        "description": "not applicable",
+        "tripped": null
+      }
+    }
+  ],
+  "designated": {
+    "check": "V3",
+    "verdict": "FAIL",
+    "tripped": true
+  }
+}

@@ -1,0 +1,17 @@
+#loc2 = loc("k2.A_96x64")
+#loc3 = loc("k2.B_64x96")
+#loc4 = loc("k2.C_64x96")
+module {
+  func.func @transpose_elementwise(%arg0: tensor<96x64xf32> loc("k2.A_96x64"), %arg1: tensor<64x96xf32> loc("k2.B_64x96"), %arg2: tensor<64x96xf32> loc("k2.C_64x96")) -> tensor<64x96xf32> {
+    %0 = tensor.empty() : tensor<64x96xf32> loc(#loc5)
+    %transposed = linalg.transpose ins(%arg0 : tensor<96x64xf32>) outs(%0 : tensor<64x96xf32>) permutation = [1, 0]  loc(#loc6)
+    %1 = linalg.elementwise kind=#linalg.elementwise_kind<add> ins(%transposed, %arg1 : tensor<64x96xf32>, tensor<64x96xf32>) outs(%arg2 : tensor<64x96xf32>) -> tensor<64x96xf32> loc(#loc7)
+    return %1 : tensor<64x96xf32> loc(#loc8)
+  } loc(#loc1)
+} loc(#loc)
+#loc = loc("inputs/k2_transpose_add.mlir":0:0)
+#loc1 = loc("transpose_elementwise")
+#loc5 = loc("k2.empty")
+#loc6 = loc("k2.transpose")
+#loc7 = loc("k2.add")
+#loc8 = loc("inputs/k2_transpose_add.mlir":28:3)

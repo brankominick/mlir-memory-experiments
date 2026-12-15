@@ -1,0 +1,105 @@
+{
+  "schema": "attribution.checks/v1",
+  "run": "20261215T015447Z-k2_transpose_add-fold-fuse",
+  "kind": "registered",
+  "clean": true,
+  "results": [
+    {
+      "check": "V1",
+      "title": "run integrity: header as requested, every record paired and ok, delta = after - before",
+      "verdict": "PASS",
+      "evidence": [
+        "7 records; header schema attrib.run/v1; probe pipeline as asked; prediction_options {'assumed_layout': 'row-major-identity', 'follow_slice_chain': True}; fault ''"
+      ],
+      "failures": [],
+      "control": {
+        "description": "last record's delta.summary.noncontig_volume off by one",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V2",
+      "title": "no record for a pass adaptor",
+      "verdict": "PASS",
+      "evidence": [
+        "7 records, anchored at {'builtin.module': 7}; pipeline does not nest passes below the module"
+      ],
+      "failures": [],
+      "control": {
+        "description": "an adaptor record inserted first",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V3",
+      "title": "one record per pass execution, in order",
+      "verdict": "PASS",
+      "evidence": [
+        "7 pass executions in stock mlir-opt's IR printing, 7 records"
+      ],
+      "failures": [],
+      "control": {
+        "description": "the middle record removed",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V4",
+      "title": "output IR byte-identical to stock mlir-opt",
+      "verdict": "PASS",
+      "evidence": [
+        "attrib-opt output sha256 840ba053df4ee425..., 784 bytes; stock 840ba053df4ee425..."
+      ],
+      "failures": [],
+      "control": {
+        "description": "one comment line appended to the output",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V5",
+      "title": "IR at every boundary byte-identical to stock mlir-opt (probe on a clone)",
+      "verdict": "PASS",
+      "evidence": [
+        "14 boundary dumps compared; traced records equal measured records apart from ['probe_ms']"
+      ],
+      "failures": [],
+      "control": {
+        "description": "one line appended to attrib-opt's module at boundary dump 7",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V6",
+      "title": "probe equals stock One-Shot Bufferize at every boundary",
+      "verdict": "PASS",
+      "evidence": [
+        "14 snapshots compared on ['num-buffer-alloc', 'num-tensor-in-place', 'num-tensor-out-of-place']; 0 where the probe and stock both fail"
+      ],
+      "failures": [],
+      "control": {
+        "description": "one stock num-tensor-in-place off by one",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V7",
+      "title": "tile_matmul preserves verdicts, coefficients and total weight",
+      "verdict": "N/A",
+      "evidence": [
+        "no transform-interpreter:tile_matmul step in this pipeline"
+      ],
+      "failures": [],
+      "control": {
+        "description": "not applicable",
+        "tripped": null
+      }
+    }
+  ]
+}

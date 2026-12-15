@@ -1,0 +1,46 @@
+{
+  "schema": "attribution.expected/v1",
+  "kernel": "matmul_plain.mlir",
+  "pipeline": "v-tile.pipeline",
+  "records": [
+    {"argument": "canonicalize", "op": "builtin.module", "symbol": null},
+    {"argument": "cse", "op": "builtin.module", "symbol": null},
+    {"argument": "transform-preload-library", "op": "builtin.module", "symbol": null},
+    {"argument": "transform-interpreter", "op": "builtin.module", "symbol": null},
+    {"argument": "canonicalize", "op": "builtin.module", "symbol": null},
+    {"argument": "cse", "op": "builtin.module", "symbol": null},
+    {"argument": "one-shot-bufferize", "op": "builtin.module", "symbol": null}
+  ],
+  "tile_step": {
+    "pass": "transform-interpreter:tile_matmul",
+    "before": {
+      "noncontig_volume": 786432,
+      "contig_volume": 786432,
+      "invariant_volume": 786432,
+      "ops": [
+        {"op": "linalg.matmul", "iteration_volume": 786432, "enclosing_trips": [], "weight": 786432,
+         "operands": [[0, "contiguous", 1], [1, "non-contiguous", 96], [2, "invariant", 0]]}
+      ]
+    },
+    "after": {
+      "noncontig_volume": 786432,
+      "contig_volume": 786432,
+      "invariant_volume": 786432,
+      "ops": [
+        {"op": "linalg.matmul", "iteration_volume": 49152, "enclosing_trips": [4, 4], "weight": 786432,
+         "operands": [[0, "contiguous", 1], [1, "non-contiguous", 96], [2, "invariant", 0]]}
+      ]
+    }
+  },
+  "derivation": {
+    "records": "Flat module pipeline of 7 passes, none nested: one record per pass, each anchored at builtin.module, which has no symbol name.",
+    "iteration_volume": "linalg.matmul over (m, n, k) = (64, 96, 128), from A 64x128, B 128x96, C 64x96: 64 * 96 * 128 = 786432.",
+    "operand_0": "A 64x128 row-major has strides [128, 1]; map (m, k) puts the innermost loop k on dim 1, so the coefficient is 1: contiguous.",
+    "operand_1": "B 128x96 row-major has strides [96, 1]; map (k, n) puts k on dim 0, so the coefficient is 96: non-contiguous.",
+    "operand_2": "C 64x96; map (m, n) does not use k, so the coefficient is 0: invariant.",
+    "volumes": "One op, no enclosing loops: weight = 786432, and each verdict class holds one operand, so each volume is 786432.",
+    "tile": "tile_matmul tiles (m, n) by (16, 24) with k untiled: two scf.for loops of 64/16 = 4 and 96/24 = 4 trips; the tile op's iteration volume is 16 * 24 * 128 = 49152, and its weight is 49152 * 4 * 4 = 786432.",
+    "tile_operands": "Following each operand's tensor.extract_slice chain to the function argument keeps the argument's strides: the coefficients stay 1, 96, 0. Read map-only, the RHS tile 128x24 would have coefficient 24 instead of 96.",
+    "invariance": "Same verdicts, same coefficients and the same total weight, so all three volumes are unchanged by tiling."
+  }
+}

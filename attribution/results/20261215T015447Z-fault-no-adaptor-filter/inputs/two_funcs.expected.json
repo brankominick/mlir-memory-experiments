@@ -1,0 +1,16 @@
+{
+  "schema": "attribution.expected/v1",
+  "kernel": "two_funcs.mlir",
+  "pipeline": "v-nested.pipeline",
+  "records": [
+    {"argument": "canonicalize", "op": "func.func", "symbol": "f"},
+    {"argument": "cse", "op": "func.func", "symbol": "f"},
+    {"argument": "canonicalize", "op": "func.func", "symbol": "g"},
+    {"argument": "cse", "op": "func.func", "symbol": "g"},
+    {"argument": "canonicalize", "op": "builtin.module", "symbol": null}
+  ],
+  "tile_step": null,
+  "derivation": {
+    "records": "builtin.module(func.func(canonicalize,cse),canonicalize): with threading disabled, the func.func adaptor runs its whole nested pipeline on @f, then on @g, in block order; the module-level canonicalize runs last. 2 functions x 2 passes + 1 = 5 records. The adaptor itself is not a pass instance and gets no record."
+  }
+}

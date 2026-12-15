@@ -1,0 +1,1210 @@
+{
+  "schema": "attribution.report/v1",
+  "timestamp": "20261215T015447Z",
+  "valid": true,
+  "problems": [],
+  "provenance": {
+    "registration": {
+      "source": "attribution/registration/REGISTRATION.md",
+      "sha256": "bf2a5c22f89f4e342b3741e18323c14d1bf38ae14ab8e97d4b54914ec76fd113"
+    },
+    "layout": "identity",
+    "probe_pipeline": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+    "pin": {
+      "options_yaml": "4434dabb69916856b824f68a64b029c67175e532",
+      "toolpaths": "4434dabb69916856b824f68a64b029c67175e532"
+    },
+    "repos": {
+      "mlir-memory-experiments": {
+        "commit": "b7cff93b325e56dd9e5fde8b1f324e432bd10615",
+        "tag": null,
+        "dirty": false
+      },
+      "mlir-memattr": {
+        "commit": "ffe1f39230fd0d6a78e0aeee8d2dbd0979fd0d74",
+        "tag": null,
+        "dirty": false
+      },
+      "hw-counters": {
+        "commit": "3c9cfd9b0c19731d5a345917401daf2d4ad205d0",
+        "tag": null,
+        "dirty": false
+      }
+    },
+    "tools": {
+      "attrib-opt": {
+        "path": "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "sha256": "70723cc1ef71171c00ff834628ab1a21eee53c2e7934559ed78e392c8f75977f"
+      },
+      "mlir-opt": {
+        "path": "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "sha256": "713a03e06f1ec69de99ff32ace94c50fe2161c3cd1c88e3d613e0de25d5d09fd"
+      }
+    }
+  },
+  "validation": [
+    {
+      "run": "20261215T015447Z-validation-matmul_plain",
+      "kind": "validation",
+      "fault": "",
+      "clean": true,
+      "designated": null,
+      "failed": [],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "PASS",
+        "V4": "PASS",
+        "V5": "PASS",
+        "V6": "PASS",
+        "V7": "PASS"
+      },
+      "controls_tripped": 7,
+      "controls_applicable": 7
+    },
+    {
+      "run": "20261215T015447Z-validation-two_funcs",
+      "kind": "validation",
+      "fault": "",
+      "clean": true,
+      "designated": null,
+      "failed": [],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "PASS",
+        "V4": "PASS",
+        "V5": "PASS",
+        "V6": "PASS",
+        "V7": "N/A"
+      },
+      "controls_tripped": 6,
+      "controls_applicable": 6
+    },
+    {
+      "run": "20261215T015447Z-fault-no-adaptor-filter",
+      "kind": "fault",
+      "fault": "no-adaptor-filter",
+      "clean": false,
+      "designated": {
+        "check": "V2",
+        "verdict": "FAIL",
+        "tripped": true
+      },
+      "failed": [
+        "V2",
+        "V3",
+        "V6"
+      ],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "FAIL",
+        "V3": "FAIL",
+        "V4": "PASS",
+        "V5": "PASS",
+        "V6": "FAIL",
+        "V7": "N/A"
+      },
+      "controls_tripped": 6,
+      "controls_applicable": 6
+    },
+    {
+      "run": "20261215T015447Z-fault-drop-record",
+      "kind": "fault",
+      "fault": "drop-record",
+      "clean": false,
+      "designated": {
+        "check": "V3",
+        "verdict": "FAIL",
+        "tripped": true
+      },
+      "failed": [
+        "V3",
+        "V6"
+      ],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "FAIL",
+        "V4": "PASS",
+        "V5": "PASS",
+        "V6": "FAIL",
+        "V7": "N/A"
+      },
+      "controls_tripped": 6,
+      "controls_applicable": 6
+    },
+    {
+      "run": "20261215T015447Z-fault-mutate",
+      "kind": "fault",
+      "fault": "mutate",
+      "clean": false,
+      "designated": {
+        "check": "V4",
+        "verdict": "FAIL",
+        "tripped": true
+      },
+      "failed": [
+        "V4",
+        "V5"
+      ],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "PASS",
+        "V4": "FAIL",
+        "V5": "FAIL",
+        "V6": "PASS",
+        "V7": "PASS"
+      },
+      "controls_tripped": 7,
+      "controls_applicable": 7
+    },
+    {
+      "run": "20261215T015447Z-fault-probe-original",
+      "kind": "fault",
+      "fault": "probe-original",
+      "clean": false,
+      "designated": {
+        "check": "V5",
+        "verdict": "FAIL",
+        "tripped": true
+      },
+      "failed": [
+        "V4",
+        "V5",
+        "V6",
+        "V7"
+      ],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "PASS",
+        "V4": "FAIL",
+        "V5": "FAIL",
+        "V6": "FAIL",
+        "V7": "FAIL"
+      },
+      "controls_tripped": 7,
+      "controls_applicable": 7
+    },
+    {
+      "run": "20261215T015447Z-fault-weight-no-loops",
+      "kind": "fault",
+      "fault": "weight-no-loops",
+      "clean": false,
+      "designated": {
+        "check": "V7",
+        "verdict": "FAIL",
+        "tripped": true
+      },
+      "failed": [
+        "V7"
+      ],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "PASS",
+        "V4": "PASS",
+        "V5": "PASS",
+        "V6": "PASS",
+        "V7": "FAIL"
+      },
+      "controls_tripped": 7,
+      "controls_applicable": 7
+    },
+    {
+      "run": "20261215T015447Z-control-map-only",
+      "kind": "control",
+      "fault": "",
+      "clean": false,
+      "designated": {
+        "check": "V7",
+        "verdict": "FAIL",
+        "tripped": true
+      },
+      "failed": [
+        "V7"
+      ],
+      "verdicts": {
+        "V1": "PASS",
+        "V2": "PASS",
+        "V3": "PASS",
+        "V4": "PASS",
+        "V5": "PASS",
+        "V6": "PASS",
+        "V7": "FAIL"
+      },
+      "controls_tripped": 7,
+      "controls_applicable": 7
+    }
+  ],
+  "registered": [
+    {
+      "combo": "k1_matmul_transposed-pack",
+      "run": "20261215T015447Z-k1_matmul_transposed-pack",
+      "clean": true,
+      "failed": [],
+      "score": {
+        "rows": [
+          {
+            "pass": "linalg-block-pack-matmul",
+            "seq": 3,
+            "probe_status": {
+              "before": "ok",
+              "after": "failed"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "-",
+                "measured": "-",
+                "value": -1572864,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "n/a",
+                "measured": "n/a",
+                "value": null,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "n/a",
+                "measured": "n/a",
+                "value": null,
+                "hit": true
+              }
+            ]
+          },
+          {
+            "pass": "transform-interpreter:lower_packs",
+            "seq": 4,
+            "probe_status": {
+              "before": "failed",
+              "after": "failed"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "+",
+                "measured": "+",
+                "value": 20480,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "n/a",
+                "measured": "n/a",
+                "value": null,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "n/a",
+                "measured": "n/a",
+                "value": null,
+                "hit": true
+              }
+            ]
+          },
+          {
+            "pass": "transform-interpreter:lower_unpacks",
+            "seq": 5,
+            "probe_status": {
+              "before": "failed",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "n/a",
+                "measured": "n/a",
+                "value": null,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "n/a",
+                "measured": "n/a",
+                "value": null,
+                "hit": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "exploratory": [
+          {
+            "pass": "canonicalize",
+            "seq": 0,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 1,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "transform-preload-library",
+            "seq": 2,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "canonicalize",
+            "seq": 6,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": -3,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 7,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "one-shot-bufferize",
+            "seq": 8,
+            "noncontig_volume": -20480,
+            "num_buffer_alloc": -4,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "combo": "k1_matmul_transposed-tile",
+      "run": "20261215T015447Z-k1_matmul_transposed-tile",
+      "clean": true,
+      "failed": [],
+      "score": {
+        "rows": [
+          {
+            "pass": "transform-interpreter:tile_matmul",
+            "seq": 3,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "exploratory": [
+          {
+            "pass": "canonicalize",
+            "seq": 0,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 1,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "transform-preload-library",
+            "seq": 2,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "canonicalize",
+            "seq": 4,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 5,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "one-shot-bufferize",
+            "seq": 6,
+            "noncontig_volume": -1572864,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "combo": "k2_transpose_add-fold-fuse",
+      "run": "20261215T015447Z-k2_transpose_add-fold-fuse",
+      "clean": true,
+      "failed": [],
+      "score": {
+        "rows": [
+          {
+            "pass": "linalg-fold-into-elementwise",
+            "seq": 2,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "-",
+                "measured": "-",
+                "value": -1,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          },
+          {
+            "pass": "linalg-fuse-elementwise-ops",
+            "seq": 3,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "exploratory": [
+          {
+            "pass": "canonicalize",
+            "seq": 0,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 1,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "canonicalize",
+            "seq": 4,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 5,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "one-shot-bufferize",
+            "seq": 6,
+            "noncontig_volume": -6144,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "combo": "k2_transpose_add-fuse-fold",
+      "run": "20261215T015447Z-k2_transpose_add-fuse-fold",
+      "clean": true,
+      "failed": [],
+      "score": {
+        "rows": [
+          {
+            "pass": "linalg-fuse-elementwise-ops",
+            "seq": 2,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          },
+          {
+            "pass": "linalg-fold-into-elementwise",
+            "seq": 3,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "-",
+                "measured": "-",
+                "value": -1,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "exploratory": [
+          {
+            "pass": "canonicalize",
+            "seq": 0,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 1,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "canonicalize",
+            "seq": 4,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 5,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "one-shot-bufferize",
+            "seq": 6,
+            "noncontig_volume": -6144,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "combo": "k3_elemwise_chain-fold-fuse",
+      "run": "20261215T015447Z-k3_elemwise_chain-fold-fuse",
+      "clean": true,
+      "failed": [],
+      "score": {
+        "rows": [
+          {
+            "pass": "linalg-fold-into-elementwise",
+            "seq": 2,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          },
+          {
+            "pass": "linalg-fuse-elementwise-ops",
+            "seq": 3,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "exploratory": [
+          {
+            "pass": "canonicalize",
+            "seq": 0,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 1,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "canonicalize",
+            "seq": 4,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 5,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "one-shot-bufferize",
+            "seq": 6,
+            "noncontig_volume": -3840,
+            "num_buffer_alloc": -1,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "combo": "k3_elemwise_chain-fuse-fold",
+      "run": "20261215T015447Z-k3_elemwise_chain-fuse-fold",
+      "clean": true,
+      "failed": [],
+      "score": {
+        "rows": [
+          {
+            "pass": "linalg-fuse-elementwise-ops",
+            "seq": 2,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          },
+          {
+            "pass": "linalg-fold-into-elementwise",
+            "seq": 3,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            },
+            "cells": [
+              {
+                "measure": "\u0394 noncontig_volume",
+                "field": "noncontig_volume",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-buffer-alloc",
+                "field": "num_buffer_alloc",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              },
+              {
+                "measure": "\u0394 num-tensor-out-of-place",
+                "field": "num_tensor_out_of_place",
+                "predicted": "0",
+                "measured": "0",
+                "value": 0,
+                "hit": true
+              }
+            ]
+          }
+        ],
+        "errors": [],
+        "exploratory": [
+          {
+            "pass": "canonicalize",
+            "seq": 0,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 1,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "canonicalize",
+            "seq": 4,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "cse",
+            "seq": 5,
+            "noncontig_volume": 0,
+            "num_buffer_alloc": 0,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          },
+          {
+            "pass": "one-shot-bufferize",
+            "seq": 6,
+            "noncontig_volume": -3840,
+            "num_buffer_alloc": -1,
+            "num_tensor_out_of_place": 0,
+            "probe_status": {
+              "before": "ok",
+              "after": "ok"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "tally": {
+    "noncontig_volume": {
+      "hits": 12,
+      "cells": 12,
+      "directional_hits": 12,
+      "directional_cells": 12,
+      "na_hits": 0,
+      "na_cells": 0
+    },
+    "num_buffer_alloc": {
+      "hits": 12,
+      "cells": 12,
+      "directional_hits": 9,
+      "directional_cells": 9,
+      "na_hits": 3,
+      "na_cells": 3
+    },
+    "num_tensor_out_of_place": {
+      "hits": 12,
+      "cells": 12,
+      "directional_hits": 9,
+      "directional_cells": 9,
+      "na_hits": 3,
+      "na_cells": 3
+    },
+    "all": {
+      "hits": 36,
+      "cells": 36,
+      "directional_hits": 30,
+      "directional_cells": 30,
+      "na_hits": 6,
+      "na_cells": 6
+    }
+  },
+  "ordering": [
+    {
+      "pair": [
+        "k2_transpose_add-fold-fuse",
+        "k2_transpose_add-fuse-fold"
+      ],
+      "passes": [
+        "linalg-fold-into-elementwise",
+        "linalg-fuse-elementwise-ops"
+      ],
+      "k2_transpose_add-fold-fuse": {
+        "cumulative_delta": {
+          "noncontig_volume": 0,
+          "num_buffer_alloc": -1,
+          "num_tensor_out_of_place": 0
+        },
+        "end_state": {
+          "after_pass": "linalg-fuse-elementwise-ops",
+          "noncontig_volume": 6144,
+          "contig_volume": 12288,
+          "invariant_volume": 0,
+          "linalg_tensor_ops": 1,
+          "probe_status": "ok",
+          "num_buffer_alloc": 0,
+          "num_tensor_out_of_place": 0
+        }
+      },
+      "k2_transpose_add-fuse-fold": {
+        "cumulative_delta": {
+          "noncontig_volume": 0,
+          "num_buffer_alloc": -1,
+          "num_tensor_out_of_place": 0
+        },
+        "end_state": {
+          "after_pass": "linalg-fold-into-elementwise",
+          "noncontig_volume": 6144,
+          "contig_volume": 12288,
+          "invariant_volume": 0,
+          "linalg_tensor_ops": 1,
+          "probe_status": "ok",
+          "num_buffer_alloc": 0,
+          "num_tensor_out_of_place": 0
+        }
+      },
+      "same_cumulative_delta": true,
+      "same_end_state": true
+    },
+    {
+      "pair": [
+        "k3_elemwise_chain-fold-fuse",
+        "k3_elemwise_chain-fuse-fold"
+      ],
+      "passes": [
+        "linalg-fold-into-elementwise",
+        "linalg-fuse-elementwise-ops"
+      ],
+      "k3_elemwise_chain-fold-fuse": {
+        "cumulative_delta": {
+          "noncontig_volume": 0,
+          "num_buffer_alloc": 0,
+          "num_tensor_out_of_place": 0
+        },
+        "end_state": {
+          "after_pass": "linalg-fuse-elementwise-ops",
+          "noncontig_volume": 3840,
+          "contig_volume": 11520,
+          "invariant_volume": 0,
+          "linalg_tensor_ops": 1,
+          "probe_status": "ok",
+          "num_buffer_alloc": 1,
+          "num_tensor_out_of_place": 0
+        }
+      },
+      "k3_elemwise_chain-fuse-fold": {
+        "cumulative_delta": {
+          "noncontig_volume": 0,
+          "num_buffer_alloc": 0,
+          "num_tensor_out_of_place": 0
+        },
+        "end_state": {
+          "after_pass": "linalg-fold-into-elementwise",
+          "noncontig_volume": 3840,
+          "contig_volume": 11520,
+          "invariant_volume": 0,
+          "linalg_tensor_ops": 1,
+          "probe_status": "ok",
+          "num_buffer_alloc": 1,
+          "num_tensor_out_of_place": 0
+        }
+      },
+      "same_cumulative_delta": true,
+      "same_end_state": true
+    }
+  ]
+}

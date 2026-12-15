@@ -1,0 +1,10 @@
+<unknown>:0: error: loc("matmul_transposed.mm"): op was not bufferized
+<unknown>:0: note: loc("matmul_transposed.mm"): see current operation: %5 = "linalg.pack"(%2, %4) <{inner_dims_pos = array<i64: 1, 0>, operandSegmentSizes = array<i32: 1, 1, 0, 0>, outer_dims_perm = array<i64: 1, 0>, static_inner_tiles = array<i64: 16, 32>}> : (tensor<128x64xf32>, tensor<4x4x16x32xf32>) -> tensor<4x4x16x32xf32>
+===-------------------------------------------------------------------------===
+                         ... Pass statistics report ...
+===-------------------------------------------------------------------------===
+  OneShotBufferizePass
+    (S) 0 num-buffer-alloc        - Number of buffer allocations
+    (S) 0 num-tensor-in-place     - Number of in-place tensor OpOperands
+    (S) 0 num-tensor-out-of-place - Number of out-of-place tensor OpOperands
+

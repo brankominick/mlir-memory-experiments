@@ -1,0 +1,119 @@
+{
+  "schema": "attribution.stock-probes/v1",
+  "probe_pipeline": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "parse_error": null,
+  "modules": {
+    "2025c9022d9b6153aeaba145ab7d8729b7fb198c3b5f0ae8a1543e46b4f6ee60": {
+      "file": "stock/modules/2025c9022d9b6153aeaba145ab7d8729b7fb198c3b5f0ae8a1543e46b4f6ee60.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/2025c9022d9b6153aeaba145ab7d8729b7fb198c3b5f0ae8a1543e46b4f6ee60.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stats": {
+        "num-buffer-alloc": 0,
+        "num-tensor-in-place": 4,
+        "num-tensor-out-of-place": 0
+      },
+      "error": null
+    },
+    "79f497d3333e4905a3f66f11770f3f1083710cbe06b8c56aae8e6d5f6293e0f7": {
+      "file": "stock/modules/79f497d3333e4905a3f66f11770f3f1083710cbe06b8c56aae8e6d5f6293e0f7.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/79f497d3333e4905a3f66f11770f3f1083710cbe06b8c56aae8e6d5f6293e0f7.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 1,
+      "stats": null,
+      "error": "<unknown>:0: error: loc(\"matmul_transposed.mm\"): op was not bufferized"
+    },
+    "a13043efdb23712d9389609dfe6f248abe41d38a7aa4d7be7b0f4b6d77ef060e": {
+      "file": "stock/modules/a13043efdb23712d9389609dfe6f248abe41d38a7aa4d7be7b0f4b6d77ef060e.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/a13043efdb23712d9389609dfe6f248abe41d38a7aa4d7be7b0f4b6d77ef060e.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 1,
+      "stats": null,
+      "error": "<unknown>:0: error: loc(\"matmul_transposed.mm\"): op was not bufferized"
+    },
+    "9c8ca09aabfe4e86fc2d3a8fc917a9fb938dcbf0dda5e84b7bdb587ef908afe8": {
+      "file": "stock/modules/9c8ca09aabfe4e86fc2d3a8fc917a9fb938dcbf0dda5e84b7bdb587ef908afe8.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/9c8ca09aabfe4e86fc2d3a8fc917a9fb938dcbf0dda5e84b7bdb587ef908afe8.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stats": {
+        "num-buffer-alloc": 7,
+        "num-tensor-in-place": 22,
+        "num-tensor-out-of-place": 0
+      },
+      "error": null
+    },
+    "b3d8dc7dfaf26d059559124ede2c902897806707573d25038448a2555480b05d": {
+      "file": "stock/modules/b3d8dc7dfaf26d059559124ede2c902897806707573d25038448a2555480b05d.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/b3d8dc7dfaf26d059559124ede2c902897806707573d25038448a2555480b05d.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stats": {
+        "num-buffer-alloc": 4,
+        "num-tensor-in-place": 18,
+        "num-tensor-out-of-place": 0
+      },
+      "error": null
+    },
+    "685af4ca22f41a8c5bb9f3a45d1b65f2a32cefaac36d4906b2519f8999fa89f7": {
+      "file": "stock/modules/685af4ca22f41a8c5bb9f3a45d1b65f2a32cefaac36d4906b2519f8999fa89f7.mlir",
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "stock/modules/685af4ca22f41a8c5bb9f3a45d1b65f2a32cefaac36d4906b2519f8999fa89f7.mlir",
+        "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-pass-statistics",
+        "-mlir-pass-statistics-display=list",
+        "-mlir-disable-threading",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stats": {
+        "num-buffer-alloc": 0,
+        "num-tensor-in-place": 0,
+        "num-tensor-out-of-place": 0
+      },
+      "error": null
+    }
+  }
+}

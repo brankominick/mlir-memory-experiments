@@ -1,0 +1,141 @@
+{
+  "schema": "attribution.manifest/v1",
+  "timestamp_utc": "20261215T015447Z",
+  "kind": "fault",
+  "label": "fault-probe-original",
+  "combo": null,
+  "registered_passes": null,
+  "kernel": {
+    "name": "matmul_plain.mlir",
+    "source": "attribution/kernels/matmul_plain.mlir",
+    "sha256": "2e31e4bcfd32c423793971e64c8297ff58bb78523ba59842f3a0118645489e2a",
+    "expected": "inputs/matmul_plain.expected.json",
+    "expected_sha256": "82f44f3ce1f54d669f932e99b572f7035b33561d7ac1c59b7818e6d620e697bf"
+  },
+  "pipeline": {
+    "name": "v-tile.pipeline",
+    "source": "attribution/pipelines/v-tile.pipeline",
+    "sha256": "84ec25ec021e40f39c56afd6b1f2f7f8a2ba5cd125ccf09d26cb57644445e466",
+    "rendered": "builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/library.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})"
+  },
+  "transform_library": {
+    "source": "attribution/transforms/library.mlir",
+    "sha256": "1b20e858ce48e9f1d93c2c362ee3e7552fa537ad0a71593fc9176907517164a3",
+    "path": "inputs/library.mlir"
+  },
+  "layout": "identity",
+  "probe_pipeline": "one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+  "follow_slice_chain": true,
+  "fault": "probe-original",
+  "registration": {
+    "source": "attribution/registration/REGISTRATION.md",
+    "sha256": "bf2a5c22f89f4e342b3741e18323c14d1bf38ae14ab8e97d4b54914ec76fd113"
+  },
+  "corpus": {
+    "source": "attribution/corpus.json",
+    "sha256": "cea6e7592c436dd75a1de7032186d2a7867a5aa155b5249307ed0fb9d76306dc"
+  },
+  "options_yaml": {
+    "source": "deps/mlir-memattr/pipeline/options.yaml",
+    "sha256": "61c5526017a9ad68d8a64a3bd4b55e445663f7c44ed5170f6d9286b28c4de776"
+  },
+  "pin": {
+    "options_yaml": "4434dabb69916856b824f68a64b029c67175e532",
+    "toolpaths": "4434dabb69916856b824f68a64b029c67175e532"
+  },
+  "repos": {
+    "mlir-memory-experiments": {
+      "commit": "b7cff93b325e56dd9e5fde8b1f324e432bd10615",
+      "tag": null,
+      "dirty": false
+    },
+    "mlir-memattr": {
+      "commit": "ffe1f39230fd0d6a78e0aeee8d2dbd0979fd0d74",
+      "tag": null,
+      "dirty": false
+    },
+    "hw-counters": {
+      "commit": "3c9cfd9b0c19731d5a345917401daf2d4ad205d0",
+      "tag": null,
+      "dirty": false
+    }
+  },
+  "tools": {
+    "attrib-opt": {
+      "path": "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+      "sha256": "70723cc1ef71171c00ff834628ab1a21eee53c2e7934559ed78e392c8f75977f"
+    },
+    "mlir-opt": {
+      "path": "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+      "sha256": "713a03e06f1ec69de99ff32ace94c50fe2161c3cd1c88e3d613e0de25d5d09fd"
+    }
+  },
+  "invocations": {
+    "attrib": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/matmul_plain.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/library.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-fault=probe-original",
+        "--attrib-out=attrib/records.jsonl",
+        "-mlir-print-debuginfo",
+        "-o",
+        "attrib/output.mlir"
+      ],
+      "exit_code": 0,
+      "stderr": "attrib/stderr.txt"
+    },
+    "attrib_traced": {
+      "argv": [
+        "/Users/brian/dev/mlir-memory-experiments/deps/mlir-memattr/build/bin/attrib-opt",
+        "inputs/matmul_plain.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/library.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map}",
+        "--attrib-follow-slice-chain=true",
+        "--attrib-fault=probe-original",
+        "--attrib-out=attrib/traced-records.jsonl",
+        "-mlir-print-debuginfo",
+        "-mlir-disable-threading",
+        "-mlir-print-ir-before-all",
+        "-mlir-print-ir-after-all",
+        "-mlir-print-ir-module-scope",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stderr": "attrib/traced-dumps.txt"
+    },
+    "stock": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/matmul_plain.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/library.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-disable-threading",
+        "-mlir-print-debuginfo",
+        "-o",
+        "stock/output.mlir"
+      ],
+      "exit_code": 0,
+      "stderr": "stock/output.stderr"
+    },
+    "stock_traced": {
+      "argv": [
+        "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+        "inputs/matmul_plain.mlir",
+        "--pass-pipeline=builtin.module(canonicalize,cse,transform-preload-library{transform-library-paths=inputs/library.mlir},transform-interpreter{entry-point=tile_matmul},canonicalize,cse,one-shot-bufferize{bufferize-function-boundaries function-boundary-type-conversion=identity-layout-map unknown-type-conversion=identity-layout-map})",
+        "-mlir-print-debuginfo",
+        "-mlir-disable-threading",
+        "-mlir-print-ir-before-all",
+        "-mlir-print-ir-after-all",
+        "-mlir-print-ir-module-scope",
+        "-o",
+        "/dev/null"
+      ],
+      "exit_code": 0,
+      "stderr": "stock/dumps.txt"
+    }
+  },
+  "working_directory": "the run directory; paths in argv are relative to it"
+}

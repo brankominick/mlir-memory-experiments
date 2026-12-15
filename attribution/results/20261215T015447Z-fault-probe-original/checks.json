@@ -1,0 +1,134 @@
+{
+  "schema": "attribution.checks/v1",
+  "run": "20261215T015447Z-fault-probe-original",
+  "kind": "fault",
+  "clean": false,
+  "results": [
+    {
+      "check": "V1",
+      "title": "run integrity: header as requested, every record paired and ok, delta = after - before",
+      "verdict": "PASS",
+      "evidence": [
+        "7 records; header schema attrib.run/v1; probe pipeline as asked; prediction_options {'assumed_layout': 'row-major-identity', 'follow_slice_chain': True}; fault 'probe-original'"
+      ],
+      "failures": [],
+      "control": {
+        "description": "last record's delta.summary.noncontig_volume off by one",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V2",
+      "title": "no record for a pass adaptor",
+      "verdict": "PASS",
+      "evidence": [
+        "7 records, anchored at {'builtin.module': 7}; pipeline does not nest passes below the module"
+      ],
+      "failures": [],
+      "control": {
+        "description": "an adaptor record inserted first",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V3",
+      "title": "one record per pass execution, in order",
+      "verdict": "PASS",
+      "evidence": [
+        "7 pass executions in stock mlir-opt's IR printing, 7 records",
+        "records equal the hand-derived list of 7"
+      ],
+      "failures": [],
+      "control": {
+        "description": "the middle record removed",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V4",
+      "title": "output IR byte-identical to stock mlir-opt",
+      "verdict": "FAIL",
+      "evidence": [
+        "attrib-opt output sha256 c862afd55a42847b..., 1634 bytes; stock 48547919e13cd618..."
+      ],
+      "failures": [
+        "output differs from stock: line 11: '    scf.for %arg3 = %c0 to %c64 step %c16 {' vs '    %0 = scf.for %arg3 = %c0 to %c64 step %c16 iter_args(%arg4 = %arg2) -> (memref<64x96xf32>) {'"
+      ],
+      "control": {
+        "description": "one comment line appended to the output",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V5",
+      "title": "IR at every boundary byte-identical to stock mlir-opt (probe on a clone)",
+      "verdict": "FAIL",
+      "evidence": [
+        "14 boundary dumps compared; traced records equal measured records apart from ['probe_ms']"
+      ],
+      "failures": [
+        "dump 1 (After canonicalize on builtin.module): module differs from stock, line 5: '  func.func @matmul_plain(%arg0: memref<64x128xf32> loc(\"lhs_A_64x128\"), %arg1: memref<128x96xf32> loc(\"rhs_B_128x96\"), %arg2: memref<64x96xf32> loc(\"out_C_64x96\")) -> memref<64x96xf32> {' vs '  func.func @matmul_plain(%arg0: tensor<64x128xf32> loc(\"lhs_A_64x128\"), %arg1: tensor<128x96xf32> loc(\"rhs_B_128x96\"), %arg2: tensor<64x96xf32> loc(\"out_C_64x96\")) -> tensor<64x96xf32> {'"
+      ],
+      "control": {
+        "description": "one line appended to attrib-opt's module at boundary dump 7",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V6",
+      "title": "probe equals stock One-Shot Bufferize at every boundary",
+      "verdict": "FAIL",
+      "evidence": [
+        "14 snapshots compared on ['num-buffer-alloc', 'num-tensor-in-place', 'num-tensor-out-of-place']; 0 where the probe and stock both fail"
+      ],
+      "failures": [
+        "record seq 0 after: probe vs stock {'num_tensor_in_place': (0, 4)}",
+        "record seq 1 before: probe vs stock {'num_tensor_in_place': (0, 4)}",
+        "record seq 1 after: probe vs stock {'num_tensor_in_place': (0, 4)}",
+        "record seq 2 before: probe vs stock {'num_tensor_in_place': (0, 4)}",
+        "record seq 2 after: probe vs stock {'num_tensor_in_place': (0, 4)}",
+        "record seq 3 before: probe vs stock {'num_tensor_in_place': (0, 4)}",
+        "record seq 3 after: probe vs stock {'num_tensor_in_place': (0, 13)}",
+        "record seq 4 before: probe vs stock {'num_tensor_in_place': (0, 13)}",
+        "record seq 4 after: probe vs stock {'num_tensor_in_place': (0, 13)}",
+        "record seq 5 before: probe vs stock {'num_tensor_in_place': (0, 13)}",
+        "record seq 5 after: probe vs stock {'num_tensor_in_place': (0, 13)}",
+        "record seq 6 before: probe vs stock {'num_tensor_in_place': (0, 13)}"
+      ],
+      "control": {
+        "description": "one stock num-tensor-in-place off by one",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    },
+    {
+      "check": "V7",
+      "title": "tile_matmul preserves verdicts, coefficients and total weight",
+      "verdict": "FAIL",
+      "evidence": [
+        "record seq 3: 0 op(s) before, 0 after; enclosing trips after []"
+      ],
+      "failures": [
+        "record seq 3: nothing to tile (no ops, or all volumes 0): vacuous",
+        "record seq 3: no op inside a loop after tiling",
+        "record seq 3 before: {'ops': [], 'noncontig_volume': 0, 'contig_volume': 0, 'invariant_volume': 0} differs from the hand-derived {'noncontig_volume': 786432, 'contig_volume': 786432, 'invariant_volume': 786432, 'ops': [{'op': 'linalg.matmul', 'iteration_volume': 786432, 'enclosing_trips': [], 'weight': 786432, 'operands': [[0, 'contiguous', 1], [1, 'non-contiguous', 96], [2, 'invariant', 0]]}]}",
+        "record seq 3 after: {'ops': [], 'noncontig_volume': 0, 'contig_volume': 0, 'invariant_volume': 0} differs from the hand-derived {'noncontig_volume': 786432, 'contig_volume': 786432, 'invariant_volume': 786432, 'ops': [{'op': 'linalg.matmul', 'iteration_volume': 49152, 'enclosing_trips': [4, 4], 'weight': 786432, 'operands': [[0, 'contiguous', 1], [1, 'non-contiguous', 96], [2, 'invariant', 0]]}]}"
+      ],
+      "control": {
+        "description": "no op after the tile step to alter; evidence unchanged",
+        "tripped": true,
+        "check_verdict": "FAIL"
+      }
+    }
+  ],
+  "designated": {
+    "check": "V5",
+    "verdict": "FAIL",
+    "tripped": true
+  }
+}
